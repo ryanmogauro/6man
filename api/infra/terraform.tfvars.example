@@ -1,0 +1,25 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars is gitignored.
+
+# The hostname the iOS app will talk to. The certificate is issued for exactly
+# this name, so pick the one you intend to keep.
+api_hostname = "api.example.com"
+
+# Which repository may deploy, as it appears in GitHub's OIDC token:
+# "owner@OWNER_ID/name@REPO_ID" (or "owner/name" for repositories created before
+# 2026-07-15). See README.md, step 2.
+github_repository = "you@1234567/6man@7654321"
+
+# Set this if the domain's DNS is hosted in Route 53, and Terraform will create
+# both the certificate-validation record and the alias record for you. Leave it
+# empty to add those records at your registrar instead — `terraform output
+# acm_validation_record` and `terraform output alb_dns_name` print what to add.
+route53_zone_id = ""
+
+# Only if the account already has a GitHub OIDC provider. There can be one per
+# issuer, and creating a second fails.
+# create_github_oidc_provider = false
+
+# Only if you do not want the account's default VPC. Worth setting even for the
+# default one if you apply with narrow credentials: looking it up needs
+# ec2:DescribeVpcAttribute as well as ec2:DescribeVpcs.
+# vpc_id = "vpc-0123456789abcdef0"

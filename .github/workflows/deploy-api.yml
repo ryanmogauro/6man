@@ -1,0 +1,126 @@
+name: Deploy API
+
+# Deploys api/ to ECS when a change to it lands on main. The AWS role trusts only
+# this repository's main branch (see api/infra/iam.tf), so forks and pull
+# requests cannot use it.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "api/**"
+      - "!api/**/*.md"
+      - ".github/workflows/api-ci.yml"
+      - ".github/workflows/deploy-api.yml"
+  workflow_dispatch:
+
+# One deploy at a time, and never cancel one that is already rolling out:
+# interrupting ecs deploy mid-flight leaves the service half-updated.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+  # Not a secret. The role can only be assumed by a token issued to this
+  # repository on this branch, so publishing the ARN grants nothing.
+  AWS_ROLE_ARN: arn:aws:iam::115568633905:role/bird-api-github-deploy
+  ECR_REPOSITORY: bird-api
+  ECS_CLUSTER: bird
+  ECS_SERVICE: bird-api
+  ECS_TASK_FAMILY: bird-api
+  CONTAINER_NAME: api
+
+jobs:
+  test:
+    uses: ./.github/workflows/api-ci.yml
+
+  deploy:
+    needs: test
+    # Keeps forks from running a deploy that could only fail.
+    if: github.repository == 'ryanmogauro/6man' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # required to request the OIDC token
+      contents: read
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Assume the deploy role
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-session-name: github-deploy-${{ github.run_id }}
+
+      - name: Log in to ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47 # v2
+
+      - name: Build and push the image
+        id: image
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          set -euo pipefail
+          image="$REGISTRY/$ECR_REPOSITORY:${{ github.sha }}"
+          docker build -t "$image" -t "$REGISTRY/$ECR_REPOSITORY:latest" api
+          docker push "$image"
+          docker push "$REGISTRY/$ECR_REPOSITORY:latest"
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+
+      - name: Read the running task definition
+        # Start from what is actually deployed, so a change made to the task
+        # definition in Terraform or by hand is carried forward instead of being
+        # overwritten by a stale copy committed here. The deleted keys are
+        # read-only fields that describe-task-definition returns and
+        # register-task-definition rejects.
+        run: |
+          set -euo pipefail
+          aws ecs describe-task-definition \
+            --task-definition "$ECS_TASK_FAMILY" \
+            --query taskDefinition \
+            | jq 'del(
+                .taskDefinitionArn,
+                .revision,
+                .status,
+                .requiresAttributes,
+                .compatibilities,
+                .registeredAt,
+                .registeredBy,
+                .deregisteredAt
+              )' > task-definition.json
+
+      - name: Point it at the new image
+        id: render
+        uses: aws-actions/amazon-ecs-render-task-definition@8d79160660ad39c402a16e5fc7cd2a32e8f7d6b7 # v1
+        with:
+          task-definition: task-definition.json
+          container-name: ${{ env.CONTAINER_NAME }}
+          image: ${{ steps.image.outputs.image }}
+
+      - name: Deploy
+        # wait-for-service-stability holds the job open until the replacement
+        # task passes its health checks. With the circuit breaker enabled on the
+        # service, a task that will not start rolls back on its own and this step
+        # fails rather than reporting a deploy that never took.
+        uses: aws-actions/amazon-ecs-deploy-task-definition@69e7aed9b8acdd75a6c585ac669c33831ab1b9a3 # v1
+        with:
+          task-definition: ${{ steps.render.outputs.task-definition }}
+          cluster: ${{ env.ECS_CLUSTER }}
+          service: ${{ env.ECS_SERVICE }}
+          wait-for-service-stability: true
+
+      - name: Smoke check
+        # Optional: set the API_HOSTNAME repository variable to have the deploy
+        # confirm the public endpoint is actually serving before it reports green.
+        if: vars.API_HOSTNAME != ''
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 5 --retry-delay 5 --max-time 20 \
+            "https://${{ vars.API_HOSTNAME }}/healthz"
+          echo

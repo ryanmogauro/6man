@@ -1,0 +1,4091 @@
+{
+  "version": 1,
+  "status": "draft",
+  "generated": "2026-09-30",
+  "season_key": "start_year",
+  "scope": {
+    "first_season": 1976,
+    "latest_played_season": 2025
+  },
+  "dark_background": "#1C1C1E",
+  "non_team_codes": [
+    "TOT"
+  ],
+  "notes": [
+    "Seasons are start years: 2013 means the 2013-14 season. to=null means current.",
+    "An era changes whenever the logo, city, nickname, abbreviation or colors change.",
+    "boundary_source=logopedia means the year is an introduction year that still needs confirming against SportsLogos' season labels; sportslogos is confirmed.",
+    "logo_format=raster means no SVG was found; source a PNG and de-white it.",
+    "asset_present=false means the imageset does not exist in Assets.xcassets yet.",
+    "Historical colors are null on purpose: sample them from each era's artwork.",
+    "Resolve by team_id when the payload has one; fall back to abbreviation+season.",
+    "Never resolve TOT (multi-team season totals, team_id NULL in season_averages)."
+  ],
+  "totals": {
+    "franchises": 30,
+    "eras": 144,
+    "eras_needing_artwork": 0,
+    "eras_without_vector_source": 23
+  },
+  "franchises": [
+    {
+      "team_id": 1610612737,
+      "current_abbreviation": "ATL",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "ATL": {
+          "from": 1968,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1994,
+          "city": "Atlanta",
+          "nickname": "Hawks",
+          "display_name": "Atlanta Hawks",
+          "abbreviation": "ATL",
+          "logo": "ATL1972Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#C8102E",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FFC72C",
+            "signature": "#C8102E",
+            "signature_contrast": 2.89,
+            "complement": "#FFC72C",
+            "on_dark": "#D11130",
+            "source": "ATL 1972-1973",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1995,
+          "to": 2006,
+          "city": "Atlanta",
+          "nickname": "Hawks",
+          "display_name": "Atlanta Hawks",
+          "abbreviation": "ATL",
+          "logo": "ATL1995Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#C8102E",
+            "secondary": "#010101",
+            "tertiary": "#FFCD00",
+            "signature": "#C8102E",
+            "signature_contrast": 2.89,
+            "complement": "#FFCD00",
+            "on_dark": "#D11130",
+            "source": "ATL 1995-1996",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2007,
+          "to": 2014,
+          "city": "Atlanta",
+          "nickname": "Hawks",
+          "display_name": "Atlanta Hawks",
+          "abbreviation": "ATL",
+          "logo": "ATL2007Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0C2340",
+            "secondary": "#B1B3B3",
+            "tertiary": "#C8102E",
+            "signature": "#C8102E",
+            "signature_contrast": 2.89,
+            "complement": "#0C2340",
+            "on_dark": "#D11130",
+            "source": "ATL 2007-2008",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2015,
+          "to": 2019,
+          "city": "Atlanta",
+          "nickname": "Hawks",
+          "display_name": "Atlanta Hawks",
+          "abbreviation": "ATL",
+          "logo": "ATL2015Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#C8102E",
+            "secondary": "#C4D600",
+            "tertiary": "#25282A",
+            "signature": "#C8102E",
+            "signature_contrast": 2.89,
+            "complement": "#C4D600",
+            "on_dark": "#D11130",
+            "source": "ATL 2015-2016",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2020,
+          "to": null,
+          "city": "Atlanta",
+          "nickname": "Hawks",
+          "display_name": "Atlanta Hawks",
+          "abbreviation": "ATL",
+          "logo": "ATLLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#C8102E",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FFC72C",
+            "signature": "#E03A3E",
+            "signature_contrast": 3.92,
+            "complement": "#FFC72C",
+            "on_dark": "#E03A3E",
+            "source": "ATL 2020-2021",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612738,
+      "current_abbreviation": "BOS",
+      "identity_source": "manual",
+      "aliases": {
+        "BOS": {
+          "from": 1946,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1995,
+          "city": "Boston",
+          "nickname": "Celtics",
+          "display_name": "Boston Celtics",
+          "abbreviation": "BOS",
+          "logo": "BOS1974Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#007A33",
+            "secondary": "#FFFFFF",
+            "tertiary": null,
+            "signature": "#007A33",
+            "signature_contrast": 3.1,
+            "complement": "#FFFFFF",
+            "on_dark": "#007A33",
+            "source": "BOS team-level",
+            "palette_scope": "team",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1996,
+          "to": null,
+          "city": "Boston",
+          "nickname": "Celtics",
+          "display_name": "Boston Celtics",
+          "abbreviation": "BOS",
+          "logo": "BOSLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#007A33",
+            "secondary": "#FFFFFF",
+            "tertiary": null,
+            "signature": "#007A33",
+            "signature_contrast": 3.1,
+            "complement": "#FFFFFF",
+            "on_dark": "#007A33",
+            "source": "BOS team-level",
+            "palette_scope": "team",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612739,
+      "current_abbreviation": "CLE",
+      "identity_source": "manual",
+      "aliases": {
+        "CLE": {
+          "from": 1970,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1982,
+          "city": "Cleveland",
+          "nickname": "Cavaliers",
+          "display_name": "Cleveland Cavaliers",
+          "abbreviation": "CLE",
+          "logo": "CLE1970Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#AC145A",
+            "secondary": "#FFFFFF",
+            "tertiary": "#CC8A00",
+            "signature": "#AC145A",
+            "signature_contrast": 2.43,
+            "complement": "#CC8A00",
+            "on_dark": "#C71768",
+            "source": "CLE 1970-1971",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1983,
+          "to": 1993,
+          "city": "Cleveland",
+          "nickname": "Cavaliers",
+          "display_name": "Cleveland Cavaliers",
+          "abbreviation": "CLE",
+          "logo": "CLE1983Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#E03C31",
+            "secondary": "#FFFFFF",
+            "tertiary": "#00205B",
+            "signature": "#E03C31",
+            "signature_contrast": 3.94,
+            "complement": "#00205B",
+            "on_dark": "#E03C31",
+            "source": "CLE 1983-1984",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1994,
+          "to": 2002,
+          "city": "Cleveland",
+          "nickname": "Cavaliers",
+          "display_name": "Cleveland Cavaliers",
+          "abbreviation": "CLE",
+          "logo": "CLE1994Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#010101",
+            "secondary": "#5C88DA",
+            "tertiary": "#E35205",
+            "signature": "#5C88DA",
+            "signature_contrast": 4.85,
+            "complement": "#E35205",
+            "on_dark": "#5C88DA",
+            "source": "CLE 1994-1995",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": "the 1994-2003 Cavs read blue; orange was only trim"
+          }
+        },
+        {
+          "from": 2003,
+          "to": 2009,
+          "city": "Cleveland",
+          "nickname": "Cavaliers",
+          "display_name": "Cleveland Cavaliers",
+          "abbreviation": "CLE",
+          "logo": "CLE2003Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#9D2235",
+            "secondary": "#8C714C",
+            "tertiary": "#041E42",
+            "signature": "#9D2235",
+            "signature_contrast": 2.2,
+            "complement": "#8C714C",
+            "on_dark": "#C72B43",
+            "source": "CLE 2003-2004",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2010,
+          "to": 2016,
+          "city": "Cleveland",
+          "nickname": "Cavaliers",
+          "display_name": "Cleveland Cavaliers",
+          "abbreviation": "CLE",
+          "logo": "CLE2010Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#6F263D",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FFB81C",
+            "signature": "#6F263D",
+            "signature_contrast": 1.64,
+            "complement": "#FFB81C",
+            "on_dark": "#B33D63",
+            "source": "CLE 2010-2011",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2017,
+          "to": 2021,
+          "city": "Cleveland",
+          "nickname": "Cavaliers",
+          "display_name": "Cleveland Cavaliers",
+          "abbreviation": "CLE",
+          "logo": "CLE2017Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#6F263D",
+            "secondary": "#FFB81C",
+            "tertiary": "#041E42",
+            "signature": "#6F263D",
+            "signature_contrast": 1.64,
+            "complement": "#FFB81C",
+            "on_dark": "#B33D63",
+            "source": "CLE 2017-2018",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2022,
+          "to": null,
+          "city": "Cleveland",
+          "nickname": "Cavaliers",
+          "display_name": "Cleveland Cavaliers",
+          "abbreviation": "CLE",
+          "logo": "CLELogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#6F263D",
+            "secondary": "#FFB81C",
+            "tertiary": "#041E42",
+            "signature": "#860038",
+            "signature_contrast": 1.68,
+            "complement": "#FFB81C",
+            "on_dark": "#CD0056",
+            "source": "CLE 2017-2018",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612740,
+      "current_abbreviation": "NOP",
+      "identity_source": "manual",
+      "aliases": {
+        "NOH": {
+          "from": 2002,
+          "to": 2012
+        },
+        "NOK": {
+          "from": 2005,
+          "to": 2006
+        },
+        "NOP": {
+          "from": 2013,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 2002,
+          "to": 2004,
+          "city": "New Orleans",
+          "nickname": "Hornets",
+          "display_name": "New Orleans Hornets",
+          "abbreviation": "NOH",
+          "logo": "NOH2002Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#00778B",
+            "secondary": "#FFC72C",
+            "tertiary": "#280071",
+            "signature": "#00778B",
+            "signature_contrast": 3.25,
+            "complement": "#FFC72C",
+            "on_dark": "#00778B",
+            "source": "NOH 2002-2003",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2005,
+          "to": 2006,
+          "city": "New Orleans/Oklahoma City",
+          "nickname": "Hornets",
+          "display_name": "New Orleans/Oklahoma City Hornets",
+          "abbreviation": "NOK",
+          "logo": "NOH2002Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#00778B",
+            "secondary": "#FFC72C",
+            "tertiary": "#280071",
+            "signature": "#00778B",
+            "signature_contrast": 3.25,
+            "complement": "#FFC72C",
+            "on_dark": "#00778B",
+            "source": "NOH 2005-2006",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2007,
+          "to": 2007,
+          "city": "New Orleans",
+          "nickname": "Hornets",
+          "display_name": "New Orleans Hornets",
+          "abbreviation": "NOH",
+          "logo": "NOH2002Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#00778B",
+            "secondary": "#FFC72C",
+            "tertiary": "#280071",
+            "signature": "#00778B",
+            "signature_contrast": 3.25,
+            "complement": "#FFC72C",
+            "on_dark": "#00778B",
+            "source": "NOH 2007-2008",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2008,
+          "to": 2012,
+          "city": "New Orleans",
+          "nickname": "Hornets",
+          "display_name": "New Orleans Hornets",
+          "abbreviation": "NOH",
+          "logo": "NOH2008Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0082BA",
+            "secondary": "#FFC72C",
+            "tertiary": "#211747",
+            "signature": "#0082BA",
+            "signature_contrast": 3.97,
+            "complement": "#FFC72C",
+            "on_dark": "#0082BA",
+            "source": "NOH 2008-2009",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2013,
+          "to": 2022,
+          "city": "New Orleans",
+          "nickname": "Pelicans",
+          "display_name": "New Orleans Pelicans",
+          "abbreviation": "NOP",
+          "logo": "NOP2013Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0C2340",
+            "secondary": "#B9975B",
+            "tertiary": "#C8102E",
+            "signature": "#0C2340",
+            "signature_contrast": 1.08,
+            "complement": "#B9975B",
+            "on_dark": "#2469C1",
+            "source": "NOP team-level",
+            "palette_scope": "team",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2023,
+          "to": null,
+          "city": "New Orleans",
+          "nickname": "Pelicans",
+          "display_name": "New Orleans Pelicans",
+          "abbreviation": "NOP",
+          "logo": "NOPLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0C2340",
+            "secondary": "#B9975B",
+            "tertiary": "#C8102E",
+            "signature": "#0C2340",
+            "signature_contrast": 1.08,
+            "complement": "#B9975B",
+            "on_dark": "#2469C1",
+            "source": "NOP team-level",
+            "palette_scope": "team",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612741,
+      "current_abbreviation": "CHI",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "CHI": {
+          "from": 1966,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": null,
+          "city": "Chicago",
+          "nickname": "Bulls",
+          "display_name": "Chicago Bulls",
+          "abbreviation": "CHI",
+          "logo": "CHILogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#BA0C2F",
+            "secondary": "#FFFFFF",
+            "tertiary": "#010101",
+            "signature": "#CE1141",
+            "signature_contrast": 3.06,
+            "complement": "#010101",
+            "on_dark": "#CE1141",
+            "source": "CHI team-level",
+            "palette_scope": "team",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612742,
+      "current_abbreviation": "DAL",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "DAL": {
+          "from": 1980,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1980,
+          "to": 1992,
+          "city": "Dallas",
+          "nickname": "Mavericks",
+          "display_name": "Dallas Mavericks",
+          "abbreviation": "DAL",
+          "logo": "DAL1980Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#002F6C",
+            "secondary": "#FFFFFF",
+            "tertiary": "#00843D",
+            "signature": "#002F6C",
+            "signature_contrast": 1.32,
+            "complement": "#00843D",
+            "on_dark": "#0064E6",
+            "source": "DAL 1980-1981",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1993,
+          "to": 2000,
+          "city": "Dallas",
+          "nickname": "Mavericks",
+          "display_name": "Dallas Mavericks",
+          "abbreviation": "DAL",
+          "logo": "DAL1993Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#002855",
+            "secondary": "#FFFFFF",
+            "tertiary": "#00843D",
+            "signature": "#002855",
+            "signature_contrast": 1.16,
+            "complement": "#00843D",
+            "on_dark": "#0066DA",
+            "source": "DAL 1993-1994",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2001,
+          "to": 2016,
+          "city": "Dallas",
+          "nickname": "Mavericks",
+          "display_name": "Dallas Mavericks",
+          "abbreviation": "DAL",
+          "logo": "DAL2001Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#041E42",
+            "secondary": "#8D9093",
+            "tertiary": "#0057B7",
+            "signature": "#0057B7",
+            "signature_contrast": 2.47,
+            "complement": "#041E42",
+            "on_dark": "#0066D6",
+            "source": "DAL 2001-2002",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2017,
+          "to": null,
+          "city": "Dallas",
+          "nickname": "Mavericks",
+          "display_name": "Dallas Mavericks",
+          "abbreviation": "DAL",
+          "logo": "DALLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0050B5",
+            "secondary": "#8D9093",
+            "tertiary": "#0C2340",
+            "signature": "#00538C",
+            "signature_contrast": 2.12,
+            "complement": "#0C2340",
+            "on_dark": "#006BB5",
+            "source": "DAL 2017-2018",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612743,
+      "current_abbreviation": "DEN",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "DEN": {
+          "from": 1976,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1980,
+          "city": "Denver",
+          "nickname": "Nuggets",
+          "display_name": "Denver Nuggets",
+          "abbreviation": "DEN",
+          "logo": "DEN1974Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#003DA5",
+            "secondary": "#FFC72C",
+            "tertiary": "#D50032",
+            "signature": "#FFC72C",
+            "signature_contrast": 10.9,
+            "complement": "#003DA5",
+            "on_dark": "#FFC72C",
+            "source": "DEN 1976-1977",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1981,
+          "to": 1992,
+          "city": "Denver",
+          "nickname": "Nuggets",
+          "display_name": "Denver Nuggets",
+          "abbreviation": "DEN",
+          "logo": "DEN1981Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#041E42",
+            "secondary": "#FFCD00",
+            "tertiary": "#046A38",
+            "signature": "#FFCD00",
+            "signature_contrast": 11.33,
+            "complement": "#041E42",
+            "on_dark": "#FFCD00",
+            "source": "DEN 1981-1982",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1993,
+          "to": 2002,
+          "city": "Denver",
+          "nickname": "Nuggets",
+          "display_name": "Denver Nuggets",
+          "abbreviation": "DEN",
+          "logo": "DEN1993Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#041E42",
+            "secondary": "#896C4C",
+            "tertiary": "#9D2235",
+            "signature": "#896C4C",
+            "signature_contrast": 3.49,
+            "complement": "#041E42",
+            "on_dark": "#896C4C",
+            "source": "DEN 1993-1994",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2003,
+          "to": 2007,
+          "city": "Denver",
+          "nickname": "Nuggets",
+          "display_name": "Denver Nuggets",
+          "abbreviation": "DEN",
+          "logo": "DEN2003Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#418FDE",
+            "secondary": "#FFC72C",
+            "tertiary": "#0057B7",
+            "signature": "#FFC72C",
+            "signature_contrast": 10.9,
+            "complement": "#418FDE",
+            "on_dark": "#FFC72C",
+            "source": "DEN 2003-2004",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2008,
+          "to": 2017,
+          "city": "Denver",
+          "nickname": "Nuggets",
+          "display_name": "Denver Nuggets",
+          "abbreviation": "DEN",
+          "logo": "DEN2008Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#418FDE",
+            "secondary": "#FFC72C",
+            "tertiary": "#041E42",
+            "signature": "#FFC72C",
+            "signature_contrast": 10.9,
+            "complement": "#418FDE",
+            "on_dark": "#FFC72C",
+            "source": "DEN 2008-2009",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2018,
+          "to": null,
+          "city": "Denver",
+          "nickname": "Nuggets",
+          "display_name": "Denver Nuggets",
+          "abbreviation": "DEN",
+          "logo": "DENLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0C2340",
+            "secondary": "#FFC72C",
+            "tertiary": "#862633",
+            "signature": "#FEC524",
+            "signature_contrast": 10.72,
+            "complement": "#0C2340",
+            "on_dark": "#FEC524",
+            "source": "DEN 2018-2019",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612744,
+      "current_abbreviation": "GSW",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "GOS": {
+          "from": 1971,
+          "to": 1995
+        },
+        "GSW": {
+          "from": 1996,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1987,
+          "city": "Golden State",
+          "nickname": "Warriors",
+          "display_name": "Golden State Warriors",
+          "abbreviation": "GSW",
+          "logo": "GSW1975Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#FFD100",
+            "secondary": "#FFFFFF",
+            "tertiary": "#002F6C",
+            "signature": "#FFD100",
+            "signature_contrast": 11.64,
+            "complement": "#002F6C",
+            "on_dark": "#FFD100",
+            "source": "GSW 1975-1976",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1988,
+          "to": 1996,
+          "city": "Golden State",
+          "nickname": "Warriors",
+          "display_name": "Golden State Warriors",
+          "abbreviation": "GSW",
+          "logo": "GSW1988Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#002F6C",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FFCD00",
+            "signature": "#FFCD00",
+            "signature_contrast": 11.33,
+            "complement": "#002F6C",
+            "on_dark": "#FFCD00",
+            "source": "GSW 1988-1989",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1997,
+          "to": 2009,
+          "city": "Golden State",
+          "nickname": "Warriors",
+          "display_name": "Golden State Warriors",
+          "abbreviation": "GSW",
+          "logo": "GSW1997Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#041E42",
+            "secondary": "#FFA400",
+            "tertiary": "#BE3A34",
+            "signature": "#FFA400",
+            "signature_contrast": 8.56,
+            "complement": "#041E42",
+            "on_dark": "#FFA400",
+            "source": "GSW 1997-1998",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2010,
+          "to": 2018,
+          "city": "Golden State",
+          "nickname": "Warriors",
+          "display_name": "Golden State Warriors",
+          "abbreviation": "GSW",
+          "logo": "GSW2010Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#003DA5",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FFC72C",
+            "signature": "#FFC72C",
+            "signature_contrast": 10.9,
+            "complement": "#003DA5",
+            "on_dark": "#FFC72C",
+            "source": "GSW 2010-2011",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2019,
+          "to": null,
+          "city": "Golden State",
+          "nickname": "Warriors",
+          "display_name": "Golden State Warriors",
+          "abbreviation": "GSW",
+          "logo": "GSWLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#1D4289",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FFC72C",
+            "signature": "#FFC72C",
+            "signature_contrast": 10.9,
+            "complement": "#1D4289",
+            "on_dark": "#FFC72C",
+            "source": "GSW 2019-2020",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612745,
+      "current_abbreviation": "HOU",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "HOU": {
+          "from": 1971,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1994,
+          "city": "Houston",
+          "nickname": "Rockets",
+          "display_name": "Houston Rockets",
+          "abbreviation": "HOU",
+          "logo": "HOU1972Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#BA0C2F",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FFC72C",
+            "signature": "#BA0C2F",
+            "signature_contrast": 2.58,
+            "complement": "#FFC72C",
+            "on_dark": "#CD0D34",
+            "source": "HOU 1972-1973",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1995,
+          "to": 2002,
+          "city": "Houston",
+          "nickname": "Rockets",
+          "display_name": "Houston Rockets",
+          "abbreviation": "HOU",
+          "logo": "HOU1995Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#041E42",
+            "secondary": "#8D9093",
+            "tertiary": "#BA0C2F",
+            "signature": "#BA0C2F",
+            "signature_contrast": 2.58,
+            "complement": "#041E42",
+            "on_dark": "#CD0D34",
+            "source": "HOU 1995-1996",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2003,
+          "to": 2018,
+          "city": "Houston",
+          "nickname": "Rockets",
+          "display_name": "Houston Rockets",
+          "abbreviation": "HOU",
+          "logo": "HOU2003Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#BA0C2F",
+            "secondary": "#FFFFFF",
+            "tertiary": "#8D9093",
+            "signature": "#BA0C2F",
+            "signature_contrast": 2.58,
+            "complement": "#8D9093",
+            "on_dark": "#CD0D34",
+            "source": "HOU 2003-2004",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2019,
+          "to": 2025,
+          "city": "Houston",
+          "nickname": "Rockets",
+          "display_name": "Houston Rockets",
+          "abbreviation": "HOU",
+          "logo": "HOU2019Logo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#BA0C2F",
+            "secondary": "#FFFFFF",
+            "tertiary": "#010101",
+            "signature": "#BA0C2F",
+            "signature_contrast": 2.58,
+            "complement": "#010101",
+            "on_dark": "#CD0D34",
+            "source": "HOU 2019-2020",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2026,
+          "to": null,
+          "city": "Houston",
+          "nickname": "Rockets",
+          "display_name": "Houston Rockets",
+          "abbreviation": "HOU",
+          "logo": "HOULogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#BA0C2F",
+            "secondary": "#FFFFFF",
+            "tertiary": "#010101",
+            "signature": "#CE1141",
+            "signature_contrast": 3.06,
+            "complement": "#010101",
+            "on_dark": "#CE1141",
+            "source": "HOU 2019-2020",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612746,
+      "current_abbreviation": "LAC",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "BUF": {
+          "from": 1970,
+          "to": 1977
+        },
+        "LAC": {
+          "from": 1984,
+          "to": null
+        },
+        "SDC": {
+          "from": 1978,
+          "to": 1983
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1977,
+          "city": "Buffalo",
+          "nickname": "Braves",
+          "display_name": "Buffalo Braves",
+          "abbreviation": "BUF",
+          "logo": "BUF1971Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#418FDE",
+            "secondary": "#FFFFFF",
+            "tertiary": "#010101",
+            "signature": "#418FDE",
+            "signature_contrast": 5.03,
+            "complement": "#010101",
+            "on_dark": "#418FDE",
+            "source": "BUF 1973-1974",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1978,
+          "to": 1981,
+          "city": "San Diego",
+          "nickname": "Clippers",
+          "display_name": "San Diego Clippers",
+          "abbreviation": "SDC",
+          "logo": "SDC1978Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#69B3E7",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FA4616",
+            "signature": "#FA4616",
+            "signature_contrast": 4.82,
+            "complement": "#69B3E7",
+            "on_dark": "#FA4616",
+            "source": "SDC 1978-1979",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1982,
+          "to": 1983,
+          "city": "San Diego",
+          "nickname": "Clippers",
+          "display_name": "San Diego Clippers",
+          "abbreviation": "SDC",
+          "logo": "SDC1982Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#002F6C",
+            "secondary": "#FFFFFF",
+            "tertiary": "#D50032",
+            "signature": "#D50032",
+            "signature_contrast": 3.14,
+            "complement": "#002F6C",
+            "on_dark": "#D50032",
+            "source": "SDC 1982-1983",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1984,
+          "to": 2009,
+          "city": "Los Angeles",
+          "nickname": "Clippers",
+          "display_name": "Los Angeles Clippers",
+          "abbreviation": "LAC",
+          "logo": "LAC1984Logo",
+          "logo_format": "svg",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#002F6C",
+            "secondary": "#FFFFFF",
+            "tertiary": "#D50032",
+            "signature": "#D50032",
+            "signature_contrast": 3.14,
+            "complement": "#002F6C",
+            "on_dark": "#D50032",
+            "source": "LAC 1984-1985",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2010,
+          "to": 2014,
+          "city": "Los Angeles",
+          "nickname": "Clippers",
+          "display_name": "Los Angeles Clippers",
+          "abbreviation": "LAC",
+          "logo": "LAC2010Logo",
+          "logo_format": "svg",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#D50032",
+            "secondary": "#FFFFFF",
+            "tertiary": "#003DA5",
+            "signature": "#D50032",
+            "signature_contrast": 3.14,
+            "complement": "#003DA5",
+            "on_dark": "#D50032",
+            "source": "LAC 2010-2011",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2015,
+          "to": 2017,
+          "city": "LA",
+          "nickname": "Clippers",
+          "display_name": "LA Clippers",
+          "abbreviation": "LAC",
+          "logo": "LAC2015Logo",
+          "logo_format": "svg",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#D50032",
+            "secondary": "#FFFFFF",
+            "tertiary": "#003DA5",
+            "signature": "#D50032",
+            "signature_contrast": 3.14,
+            "complement": "#003DA5",
+            "on_dark": "#D50032",
+            "source": "LAC 2015-2016",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2018,
+          "to": 2023,
+          "city": "LA",
+          "nickname": "Clippers",
+          "display_name": "LA Clippers",
+          "abbreviation": "LAC",
+          "logo": "LAC2015Logo",
+          "logo_format": "svg",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#1D4289",
+            "secondary": "#FFFFFF",
+            "tertiary": "#C8102E",
+            "signature": "#C8102E",
+            "signature_contrast": 2.89,
+            "complement": "#1D4289",
+            "on_dark": "#D11130",
+            "source": "LAC 2018-2019",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          },
+          "note": "SportsLogos splits a 2018/19 refresh from the 2015 badge, but no separate file has surfaced; shares LAC2015Logo until one is sourced."
+        },
+        {
+          "from": 2024,
+          "to": null,
+          "city": "LA",
+          "nickname": "Clippers",
+          "display_name": "LA Clippers",
+          "abbreviation": "LAC",
+          "logo": "LACLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#1D4289",
+            "secondary": "#FFFFFF",
+            "tertiary": "#C8102E",
+            "signature": "#C8102E",
+            "signature_contrast": 2.89,
+            "complement": "#1D4289",
+            "on_dark": "#D11130",
+            "source": "LAC 2018-2019",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612747,
+      "current_abbreviation": "LAL",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "LAL": {
+          "from": 1960,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 2000,
+          "city": "Los Angeles",
+          "nickname": "Lakers",
+          "display_name": "Los Angeles Lakers",
+          "abbreviation": "LAL",
+          "logo": "LAL1976Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#9063CD",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FFC72C",
+            "signature": "#9063CD",
+            "signature_contrast": 3.93,
+            "complement": "#FFC72C",
+            "on_dark": "#9063CD",
+            "source": "LAL 1976-1977",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2001,
+          "to": null,
+          "city": "Los Angeles",
+          "nickname": "Lakers",
+          "display_name": "Los Angeles Lakers",
+          "abbreviation": "LAL",
+          "logo": "LALLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#702F8A",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FFC72C",
+            "signature": "#552583",
+            "signature_contrast": 1.6,
+            "complement": "#FFC72C",
+            "on_dark": "#8844CA",
+            "source": "LAL 2001-2002",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612748,
+      "current_abbreviation": "MIA",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "MIA": {
+          "from": 1988,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1988,
+          "to": 1998,
+          "city": "Miami",
+          "nickname": "Heat",
+          "display_name": "Miami Heat",
+          "abbreviation": "MIA",
+          "logo": "MIA1988Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#2C2A29",
+            "secondary": "#F2672C",
+            "tertiary": "#DF192C",
+            "signature": "#DF192C",
+            "signature_contrast": 3.49,
+            "complement": "#F2672C",
+            "on_dark": "#DF192C",
+            "source": "MIA 1988-1989",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1999,
+          "to": null,
+          "city": "Miami",
+          "nickname": "Heat",
+          "display_name": "Miami Heat",
+          "abbreviation": "MIA",
+          "logo": "MIALogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#010101",
+            "secondary": "#FFA400",
+            "tertiary": "#A6192E",
+            "signature": "#98002E",
+            "signature_contrast": 1.92,
+            "complement": "#FFA400",
+            "on_dark": "#D50041",
+            "source": "MIA 1999-2000",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612749,
+      "current_abbreviation": "MIL",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "MIL": {
+          "from": 1968,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1992,
+          "city": "Milwaukee",
+          "nickname": "Bucks",
+          "display_name": "Milwaukee Bucks",
+          "abbreviation": "MIL",
+          "logo": "MIL1968Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#2C5234",
+            "secondary": "#FFFFFF",
+            "tertiary": "#C8102E",
+            "signature": "#2C5234",
+            "signature_contrast": 1.92,
+            "complement": "#C8102E",
+            "on_dark": "#3E7349",
+            "source": "MIL 1968-1969",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1993,
+          "to": 2005,
+          "city": "Milwaukee",
+          "nickname": "Bucks",
+          "display_name": "Milwaukee Bucks",
+          "abbreviation": "MIL",
+          "logo": "MIL1993Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#702F8A",
+            "secondary": "#8D9093",
+            "tertiary": "#2C5234",
+            "signature": "#702F8A",
+            "signature_contrast": 2.0,
+            "complement": "#2C5234",
+            "on_dark": "#9B42BF",
+            "source": "MIL 1993-1994",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": "the 1993-2006 Bucks were the purple era, not the green one"
+          }
+        },
+        {
+          "from": 2006,
+          "to": 2014,
+          "city": "Milwaukee",
+          "nickname": "Bucks",
+          "display_name": "Milwaukee Bucks",
+          "abbreviation": "MIL",
+          "logo": "MIL2006Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#2C5234",
+            "secondary": "#8D9093",
+            "tertiary": "#A6192E",
+            "signature": "#2C5234",
+            "signature_contrast": 1.92,
+            "complement": "#A6192E",
+            "on_dark": "#3E7349",
+            "source": "MIL 2006-2007",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2015,
+          "to": null,
+          "city": "Milwaukee",
+          "nickname": "Bucks",
+          "display_name": "Milwaukee Bucks",
+          "abbreviation": "MIL",
+          "logo": "MILLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#2C5234",
+            "secondary": "#FFFFFF",
+            "tertiary": "#DDCBA4",
+            "signature": "#00471B",
+            "signature_contrast": 1.55,
+            "complement": "#DDCBA4",
+            "on_dark": "#007A2E",
+            "source": "MIL 2015-2016",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612750,
+      "current_abbreviation": "MIN",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "MIN": {
+          "from": 1989,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1989,
+          "to": 1995,
+          "city": "Minnesota",
+          "nickname": "Timberwolves",
+          "display_name": "Minnesota Timberwolves",
+          "abbreviation": "MIN",
+          "logo": "MIN1989Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0032A0",
+            "secondary": "#8D9093",
+            "tertiary": "#009A44",
+            "signature": "#0032A0",
+            "signature_contrast": 1.59,
+            "complement": "#009A44",
+            "on_dark": "#0754FF",
+            "source": "MIN 1989-1990",
+            "palette_scope": "era",
+            "needs_review": true,
+            "note": "the original Wolves ran blue and green equally"
+          }
+        },
+        {
+          "from": 1996,
+          "to": 2007,
+          "city": "Minnesota",
+          "nickname": "Timberwolves",
+          "display_name": "Minnesota Timberwolves",
+          "abbreviation": "MIN",
+          "logo": "MIN1996Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#236192",
+            "secondary": "#010101",
+            "tertiary": "#00843D",
+            "signature": "#00843D",
+            "signature_contrast": 3.54,
+            "complement": "#236192",
+            "on_dark": "#00843D",
+            "source": "MIN 1996-1997",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2008,
+          "to": 2016,
+          "city": "Minnesota",
+          "nickname": "Timberwolves",
+          "display_name": "Minnesota Timberwolves",
+          "abbreviation": "MIN",
+          "logo": "MIN2008Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#236192",
+            "secondary": "#010101",
+            "tertiary": "#009739",
+            "signature": "#009739",
+            "signature_contrast": 4.44,
+            "complement": "#236192",
+            "on_dark": "#009739",
+            "source": "MIN 2008-2009",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2017,
+          "to": 2025,
+          "city": "Minnesota",
+          "nickname": "Timberwolves",
+          "display_name": "Minnesota Timberwolves",
+          "abbreviation": "MIN",
+          "logo": "MIN2017Logo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0C2340",
+            "secondary": "#78BE21",
+            "tertiary": "#236192",
+            "signature": "#78BE21",
+            "signature_contrast": 7.44,
+            "complement": "#0C2340",
+            "on_dark": "#78BE21",
+            "source": "MIN 2017-2018",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2026,
+          "to": null,
+          "city": "Minnesota",
+          "nickname": "Timberwolves",
+          "display_name": "Minnesota Timberwolves",
+          "abbreviation": "MIN",
+          "logo": "MINLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0C2340",
+            "secondary": "#78BE21",
+            "tertiary": "#236192",
+            "signature": "#78BE20",
+            "signature_contrast": 7.44,
+            "complement": "#0C2340",
+            "on_dark": "#78BE20",
+            "source": "MIN 2017-2018",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612751,
+      "current_abbreviation": "BKN",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "BKN": {
+          "from": 2012,
+          "to": null
+        },
+        "NJN": {
+          "from": 1977,
+          "to": 2011
+        },
+        "NYN": {
+          "from": 1976,
+          "to": 1976
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1976,
+          "city": "New York",
+          "nickname": "Nets",
+          "display_name": "New York Nets",
+          "abbreviation": "NYN",
+          "logo": "NYN1971Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0032A0",
+            "secondary": "#FFFFFF",
+            "tertiary": "#E4002B",
+            "signature": "#E4002B",
+            "signature_contrast": 3.51,
+            "complement": "#0032A0",
+            "on_dark": "#E4002B",
+            "source": "NYN team-level",
+            "palette_scope": "team",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1977,
+          "to": 1977,
+          "city": "New Jersey",
+          "nickname": "Nets",
+          "display_name": "New Jersey Nets",
+          "abbreviation": "NJN",
+          "logo": "NJN1977Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0032A0",
+            "secondary": "#FFFFFF",
+            "tertiary": "#E4002B",
+            "signature": "#E4002B",
+            "signature_contrast": 3.51,
+            "complement": "#0032A0",
+            "on_dark": "#E4002B",
+            "source": "NJN 1977-1978",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1978,
+          "to": 1989,
+          "city": "New Jersey",
+          "nickname": "Nets",
+          "display_name": "New Jersey Nets",
+          "abbreviation": "NJN",
+          "logo": "NJN1978Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#003DA5",
+            "secondary": "#FFFFFF",
+            "tertiary": "#E40046",
+            "signature": "#E40046",
+            "signature_contrast": 3.55,
+            "complement": "#003DA5",
+            "on_dark": "#E40046",
+            "source": "NJN 1978-1979",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1990,
+          "to": 1996,
+          "city": "New Jersey",
+          "nickname": "Nets",
+          "display_name": "New Jersey Nets",
+          "abbreviation": "NJN",
+          "logo": "NJN1990Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#003DA5",
+            "secondary": "#FFFFFF",
+            "tertiary": "#E40046",
+            "signature": "#E40046",
+            "signature_contrast": 3.55,
+            "complement": "#003DA5",
+            "on_dark": "#E40046",
+            "source": "NJN 1990-1991",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1997,
+          "to": 2011,
+          "city": "New Jersey",
+          "nickname": "Nets",
+          "display_name": "New Jersey Nets",
+          "abbreviation": "NJN",
+          "logo": "NJN1997Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#041E42",
+            "secondary": "#8D9093",
+            "tertiary": "#BA0C2F",
+            "signature": "#BA0C2F",
+            "signature_contrast": 2.58,
+            "complement": "#041E42",
+            "on_dark": "#CD0D34",
+            "source": "NJN 1997-1998",
+            "palette_scope": "era",
+            "needs_review": true,
+            "note": "navy or red both defensible for the 1997-2012 Nets"
+          }
+        },
+        {
+          "from": 2012,
+          "to": 2023,
+          "city": "Brooklyn",
+          "nickname": "Nets",
+          "display_name": "Brooklyn Nets",
+          "abbreviation": "BKN",
+          "logo": "BKN2012Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#010101",
+            "secondary": "#FFFFFF",
+            "tertiary": null,
+            "signature": "#FFFFFF",
+            "signature_contrast": 17.01,
+            "complement": "#010101",
+            "on_dark": "#FFFFFF",
+            "source": "BRK team-level",
+            "palette_scope": "team",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2024,
+          "to": null,
+          "city": "Brooklyn",
+          "nickname": "Nets",
+          "display_name": "Brooklyn Nets",
+          "abbreviation": "BKN",
+          "logo": "BKNLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#010101",
+            "secondary": "#FFFFFF",
+            "tertiary": null,
+            "signature": "#FFFFFF",
+            "signature_contrast": 17.01,
+            "complement": "#010101",
+            "on_dark": "#FFFFFF",
+            "source": "BRK team-level",
+            "palette_scope": "team",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612752,
+      "current_abbreviation": "NYK",
+      "identity_source": "manual",
+      "aliases": {
+        "NYK": {
+          "from": 1946,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1978,
+          "city": "New York",
+          "nickname": "Knicks",
+          "display_name": "New York Knicks",
+          "abbreviation": "NYK",
+          "logo": "NYK1964Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#003DA5",
+            "secondary": "#FFFFFF",
+            "tertiary": "#E35205",
+            "signature": "#E35205",
+            "signature_contrast": 4.44,
+            "complement": "#003DA5",
+            "on_dark": "#E35205",
+            "source": "NYK 1964-1965",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1979,
+          "to": 1982,
+          "city": "New York",
+          "nickname": "Knicks",
+          "display_name": "New York Knicks",
+          "abbreviation": "NYK",
+          "logo": "NYK1979Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#041E42",
+            "secondary": "#FFFFFF",
+            "tertiary": "#9D2235",
+            "signature": "#9D2235",
+            "signature_contrast": 2.2,
+            "complement": "#041E42",
+            "on_dark": "#C72B43",
+            "source": "NYK 1979-1980",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1983,
+          "to": 1988,
+          "city": "New York",
+          "nickname": "Knicks",
+          "display_name": "New York Knicks",
+          "abbreviation": "NYK",
+          "logo": "NYK1983Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#003DA5",
+            "secondary": "#FFFFFF",
+            "tertiary": "#E35205",
+            "signature": "#E35205",
+            "signature_contrast": 4.44,
+            "complement": "#003DA5",
+            "on_dark": "#E35205",
+            "source": "NYK 1983-1984",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1989,
+          "to": 1991,
+          "city": "New York",
+          "nickname": "Knicks",
+          "display_name": "New York Knicks",
+          "abbreviation": "NYK",
+          "logo": "NYK1989Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#003DA5",
+            "secondary": "#FFFFFF",
+            "tertiary": "#E35205",
+            "signature": "#E35205",
+            "signature_contrast": 4.44,
+            "complement": "#003DA5",
+            "on_dark": "#E35205",
+            "source": "NYK 1989-1990",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1992,
+          "to": 1994,
+          "city": "New York",
+          "nickname": "Knicks",
+          "display_name": "New York Knicks",
+          "abbreviation": "NYK",
+          "logo": "NYK1992Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0072CE",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FE5000",
+            "signature": "#FE5000",
+            "signature_contrast": 5.15,
+            "complement": "#0072CE",
+            "on_dark": "#FE5000",
+            "source": "NYK 1992-1993",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1995,
+          "to": 2010,
+          "city": "New York",
+          "nickname": "Knicks",
+          "display_name": "New York Knicks",
+          "abbreviation": "NYK",
+          "logo": "NYK1995Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0072CE",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FE5000",
+            "signature": "#FE5000",
+            "signature_contrast": 5.15,
+            "complement": "#0072CE",
+            "on_dark": "#FE5000",
+            "source": "NYK 1995-1996",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2011,
+          "to": null,
+          "city": "New York",
+          "nickname": "Knicks",
+          "display_name": "New York Knicks",
+          "abbreviation": "NYK",
+          "logo": "NYKLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#003594",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FE5000",
+            "signature": "#F58426",
+            "signature_contrast": 6.65,
+            "complement": "#003594",
+            "on_dark": "#F58426",
+            "source": "NYK 2011-2012",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612753,
+      "current_abbreviation": "ORL",
+      "identity_source": "manual",
+      "aliases": {
+        "ORL": {
+          "from": 1989,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1989,
+          "to": 1999,
+          "city": "Orlando",
+          "nickname": "Magic",
+          "display_name": "Orlando Magic",
+          "abbreviation": "ORL",
+          "logo": "ORL1989Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#010101",
+            "secondary": "#8D9093",
+            "tertiary": "#1950AE",
+            "signature": "#1950AE",
+            "signature_contrast": 2.27,
+            "complement": "#010101",
+            "on_dark": "#1F65DB",
+            "source": "ORL 1989-1990",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2000,
+          "to": 2009,
+          "city": "Orlando",
+          "nickname": "Magic",
+          "display_name": "Orlando Magic",
+          "abbreviation": "ORL",
+          "logo": "ORL2000Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0057B7",
+            "secondary": "#8D9093",
+            "tertiary": "#010101",
+            "signature": "#0057B7",
+            "signature_contrast": 2.47,
+            "complement": "#8D9093",
+            "on_dark": "#0066D6",
+            "source": "ORL 2000-2001",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2010,
+          "to": 2024,
+          "city": "Orlando",
+          "nickname": "Magic",
+          "display_name": "Orlando Magic",
+          "abbreviation": "ORL",
+          "logo": "ORL2010Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0057B7",
+            "secondary": "#8D9093",
+            "tertiary": "#010101",
+            "signature": "#0057B7",
+            "signature_contrast": 2.47,
+            "complement": "#8D9093",
+            "on_dark": "#0066D6",
+            "source": "ORL 2010-2011",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2025,
+          "to": null,
+          "city": "Orlando",
+          "nickname": "Magic",
+          "display_name": "Orlando Magic",
+          "abbreviation": "ORL",
+          "logo": "ORLLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0057B7",
+            "secondary": "#8D9093",
+            "tertiary": "#010101",
+            "signature": "#0077C0",
+            "signature_contrast": 3.56,
+            "complement": "#8D9093",
+            "on_dark": "#0077C0",
+            "source": "ORL 2010-2011",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612754,
+      "current_abbreviation": "IND",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "IND": {
+          "from": 1976,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1989,
+          "city": "Indiana",
+          "nickname": "Pacers",
+          "display_name": "Indiana Pacers",
+          "abbreviation": "IND",
+          "logo": "IND1976Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0032A0",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FEDD00",
+            "signature": "#0032A0",
+            "signature_contrast": 1.59,
+            "complement": "#FEDD00",
+            "on_dark": "#0754FF",
+            "source": "IND 1976-1977",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1990,
+          "to": 2004,
+          "city": "Indiana",
+          "nickname": "Pacers",
+          "display_name": "Indiana Pacers",
+          "abbreviation": "IND",
+          "logo": "IND1990Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#041E42",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FFCD00",
+            "signature": "#041E42",
+            "signature_contrast": 1.03,
+            "complement": "#FFCD00",
+            "on_dark": "#0D64DC",
+            "source": "IND 1990-1991",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2005,
+          "to": 2016,
+          "city": "Indiana",
+          "nickname": "Pacers",
+          "display_name": "Indiana Pacers",
+          "abbreviation": "IND",
+          "logo": "IND2005Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#041E42",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FFC72C",
+            "signature": "#041E42",
+            "signature_contrast": 1.03,
+            "complement": "#FFC72C",
+            "on_dark": "#0D64DC",
+            "source": "IND 2005-2006",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2017,
+          "to": null,
+          "city": "Indiana",
+          "nickname": "Pacers",
+          "display_name": "Indiana Pacers",
+          "abbreviation": "IND",
+          "logo": "INDLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#041E42",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FFC72C",
+            "signature": "#002D62",
+            "signature_contrast": 1.26,
+            "complement": "#FFC72C",
+            "on_dark": "#0065DC",
+            "source": "IND 2017-2018",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612755,
+      "current_abbreviation": "PHI",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "PHI": {
+          "from": 1996,
+          "to": null
+        },
+        "PHL": {
+          "from": 1963,
+          "to": 1995
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1976,
+          "city": "Philadelphia",
+          "nickname": "76ers",
+          "display_name": "Philadelphia 76ers",
+          "abbreviation": "PHI",
+          "logo": "PHI1963Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#012169",
+            "secondary": "#FFFFFF",
+            "tertiary": "#C8102E",
+            "signature": "#C8102E",
+            "signature_contrast": 2.89,
+            "complement": "#012169",
+            "on_dark": "#D11130",
+            "source": "PHI 1963-1964",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1977,
+          "to": 1996,
+          "city": "Philadelphia",
+          "nickname": "76ers",
+          "display_name": "Philadelphia 76ers",
+          "abbreviation": "PHI",
+          "logo": "PHI1977Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#D50032",
+            "secondary": "#FFFFFF",
+            "tertiary": "#002F6C",
+            "signature": "#D50032",
+            "signature_contrast": 3.14,
+            "complement": "#002F6C",
+            "on_dark": "#D50032",
+            "source": "PHI 1977-1978",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1997,
+          "to": 2008,
+          "city": "Philadelphia",
+          "nickname": "76ers",
+          "display_name": "Philadelphia 76ers",
+          "abbreviation": "PHI",
+          "logo": "PHI1997Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#010101",
+            "secondary": "#896C4C",
+            "tertiary": "#D50032",
+            "signature": "#D50032",
+            "signature_contrast": 3.14,
+            "complement": "#896C4C",
+            "on_dark": "#D50032",
+            "source": "PHI 1997-1998",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2009,
+          "to": 2014,
+          "city": "Philadelphia",
+          "nickname": "76ers",
+          "display_name": "Philadelphia 76ers",
+          "abbreviation": "PHI",
+          "logo": "PHI2009Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#D50032",
+            "secondary": "#FFFFFF",
+            "tertiary": "#003DA5",
+            "signature": "#D50032",
+            "signature_contrast": 3.14,
+            "complement": "#003DA5",
+            "on_dark": "#D50032",
+            "source": "PHI 2009-2010",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2015,
+          "to": null,
+          "city": "Philadelphia",
+          "nickname": "76ers",
+          "display_name": "Philadelphia 76ers",
+          "abbreviation": "PHI",
+          "logo": "PHILogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#003DA5",
+            "secondary": "#FFFFFF",
+            "tertiary": "#D50032",
+            "signature": "#ED174C",
+            "signature_contrast": 3.91,
+            "complement": "#003DA5",
+            "on_dark": "#ED174C",
+            "source": "PHI 2015-2016",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612756,
+      "current_abbreviation": "PHX",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "PHX": {
+          "from": 1968,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1991,
+          "city": "Phoenix",
+          "nickname": "Suns",
+          "display_name": "Phoenix Suns",
+          "abbreviation": "PHX",
+          "logo": "PHX1968Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#9063CD",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FF8200",
+            "signature": "#FF8200",
+            "signature_contrast": 6.84,
+            "complement": "#9063CD",
+            "on_dark": "#FF8200",
+            "source": "PHO 1974-1975",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1992,
+          "to": 1999,
+          "city": "Phoenix",
+          "nickname": "Suns",
+          "display_name": "Phoenix Suns",
+          "abbreviation": "PHX",
+          "logo": "PHX1992Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#5F249F",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FE5000",
+            "signature": "#FE5000",
+            "signature_contrast": 5.15,
+            "complement": "#5F249F",
+            "on_dark": "#FE5000",
+            "source": "PHO 1992-1993",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2000,
+          "to": 2012,
+          "city": "Phoenix",
+          "nickname": "Suns",
+          "display_name": "Phoenix Suns",
+          "abbreviation": "PHX",
+          "logo": "PHX2000Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#582C83",
+            "secondary": "#FFFFFF",
+            "tertiary": "#CB6015",
+            "signature": "#CB6015",
+            "signature_contrast": 4.23,
+            "complement": "#582C83",
+            "on_dark": "#CB6015",
+            "source": "PHO 2000-2001",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2013,
+          "to": null,
+          "city": "Phoenix",
+          "nickname": "Suns",
+          "display_name": "Phoenix Suns",
+          "abbreviation": "PHX",
+          "logo": "PHXLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#CB6015",
+            "secondary": "#FFFFFF",
+            "tertiary": "#211747",
+            "signature": "#E56020",
+            "signature_contrast": 4.88,
+            "complement": "#211747",
+            "on_dark": "#E56020",
+            "source": "PHO 2013-2014",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612757,
+      "current_abbreviation": "POR",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "POR": {
+          "from": 1970,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1990,
+          "city": "Portland",
+          "nickname": "Trail Blazers",
+          "display_name": "Portland Trail Blazers",
+          "abbreviation": "POR",
+          "logo": "POR1970Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#BA0C2F",
+            "secondary": "#FFFFFF",
+            "tertiary": "#010101",
+            "signature": "#BA0C2F",
+            "signature_contrast": 2.58,
+            "complement": "#010101",
+            "on_dark": "#CD0D34",
+            "source": "POR 1970-1971",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1991,
+          "to": 2001,
+          "city": "Portland",
+          "nickname": "Trail Blazers",
+          "display_name": "Portland Trail Blazers",
+          "abbreviation": "POR",
+          "logo": "POR1991Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#010101",
+            "secondary": "#FFFFFF",
+            "tertiary": "#C8102E",
+            "signature": "#C8102E",
+            "signature_contrast": 2.89,
+            "complement": "#010101",
+            "on_dark": "#D11130",
+            "source": "POR 1990-1991",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2002,
+          "to": 2002,
+          "city": "Portland",
+          "nickname": "Trail Blazers",
+          "display_name": "Portland Trail Blazers",
+          "abbreviation": "POR",
+          "logo": "POR2002Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#010101",
+            "secondary": "#FFFFFF",
+            "tertiary": "#C8102E",
+            "signature": "#C8102E",
+            "signature_contrast": 2.89,
+            "complement": "#010101",
+            "on_dark": "#D11130",
+            "source": "POR 2002-2003",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2003,
+          "to": 2003,
+          "city": "Portland",
+          "nickname": "Trail Blazers",
+          "display_name": "Portland Trail Blazers",
+          "abbreviation": "POR",
+          "logo": "POR2003Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#010101",
+            "secondary": "#FFFFFF",
+            "tertiary": "#C8102E",
+            "signature": "#C8102E",
+            "signature_contrast": 2.89,
+            "complement": "#010101",
+            "on_dark": "#D11130",
+            "source": "POR 2003-2004",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2004,
+          "to": 2016,
+          "city": "Portland",
+          "nickname": "Trail Blazers",
+          "display_name": "Portland Trail Blazers",
+          "abbreviation": "POR",
+          "logo": "POR2004Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#010101",
+            "secondary": "#FFFFFF",
+            "tertiary": "#C8102E",
+            "signature": "#C8102E",
+            "signature_contrast": 2.89,
+            "complement": "#010101",
+            "on_dark": "#D11130",
+            "source": "POR 2004-2005",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2017,
+          "to": null,
+          "city": "Portland",
+          "nickname": "Trail Blazers",
+          "display_name": "Portland Trail Blazers",
+          "abbreviation": "POR",
+          "logo": "PORLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#010101",
+            "secondary": "#FFFFFF",
+            "tertiary": "#C8102E",
+            "signature": "#E03A3E",
+            "signature_contrast": 3.92,
+            "complement": "#010101",
+            "on_dark": "#E03A3E",
+            "source": "POR 2017-2018",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612758,
+      "current_abbreviation": "SAC",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "KCK": {
+          "from": 1972,
+          "to": 1984
+        },
+        "KCO": {
+          "from": 1972,
+          "to": 1974
+        },
+        "SAC": {
+          "from": 1985,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1984,
+          "city": "Kansas City",
+          "nickname": "Kings",
+          "display_name": "Kansas City Kings",
+          "abbreviation": "KCK",
+          "logo": "KCK1975Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#002F6C",
+            "secondary": "#FFFFFF",
+            "tertiary": "#BA0C2F",
+            "signature": "#002F6C",
+            "signature_contrast": 1.32,
+            "complement": "#BA0C2F",
+            "on_dark": "#0064E6",
+            "source": "KCK team-level",
+            "palette_scope": "team",
+            "needs_review": true,
+            "note": "Kansas City Kings read blue or red depending on the jersey"
+          }
+        },
+        {
+          "from": 1985,
+          "to": 1993,
+          "city": "Sacramento",
+          "nickname": "Kings",
+          "display_name": "Sacramento Kings",
+          "abbreviation": "SAC",
+          "logo": "SAC1985Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#002F6C",
+            "secondary": "#FFFFFF",
+            "tertiary": "#D50032",
+            "signature": "#002F6C",
+            "signature_contrast": 1.32,
+            "complement": "#D50032",
+            "on_dark": "#0064E6",
+            "source": "SAC 1985-1986",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1994,
+          "to": 2015,
+          "city": "Sacramento",
+          "nickname": "Kings",
+          "display_name": "Sacramento Kings",
+          "abbreviation": "SAC",
+          "logo": "SAC1994Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#010101",
+            "secondary": "#8D9093",
+            "tertiary": "#753BBD",
+            "signature": "#753BBD",
+            "signature_contrast": 2.53,
+            "complement": "#010101",
+            "on_dark": "#854FC8",
+            "source": "SAC 1994-1995",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2016,
+          "to": null,
+          "city": "Sacramento",
+          "nickname": "Kings",
+          "display_name": "Sacramento Kings",
+          "abbreviation": "SAC",
+          "logo": "SACLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#582C83",
+            "secondary": "#FFFFFF",
+            "tertiary": "#5B6770",
+            "signature": "#5A2D81",
+            "signature_contrast": 1.72,
+            "complement": "#FFFFFF",
+            "on_dark": "#894AC0",
+            "source": "SAC 2016-2017",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612759,
+      "current_abbreviation": "SAS",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "SAN": {
+          "from": 1976,
+          "to": 1995
+        },
+        "SAS": {
+          "from": 1996,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1988,
+          "city": "San Antonio",
+          "nickname": "Spurs",
+          "display_name": "San Antonio Spurs",
+          "abbreviation": "SAS",
+          "logo": "SAS1973Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#010101",
+            "secondary": "#FFFFFF",
+            "tertiary": "#8D9093",
+            "signature": "#8D9093",
+            "signature_contrast": 5.3,
+            "complement": "#010101",
+            "on_dark": "#8D9093",
+            "source": "SAS 1976-1977",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1989,
+          "to": 2001,
+          "city": "San Antonio",
+          "nickname": "Spurs",
+          "display_name": "San Antonio Spurs",
+          "abbreviation": "SAS",
+          "logo": "SAS1989Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#010101",
+            "secondary": "#FFFFFF",
+            "tertiary": "#8D9093",
+            "signature": "#8D9093",
+            "signature_contrast": 5.3,
+            "complement": "#010101",
+            "on_dark": "#8D9093",
+            "source": "SAS 1989-1990",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2002,
+          "to": 2016,
+          "city": "San Antonio",
+          "nickname": "Spurs",
+          "display_name": "San Antonio Spurs",
+          "abbreviation": "SAS",
+          "logo": "SAS2002Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#010101",
+            "secondary": "#FFFFFF",
+            "tertiary": "#8D9093",
+            "signature": "#8D9093",
+            "signature_contrast": 5.3,
+            "complement": "#010101",
+            "on_dark": "#8D9093",
+            "source": "SAS 2002-2003",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2017,
+          "to": null,
+          "city": "San Antonio",
+          "nickname": "Spurs",
+          "display_name": "San Antonio Spurs",
+          "abbreviation": "SAS",
+          "logo": "SASLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#010101",
+            "secondary": "#FFFFFF",
+            "tertiary": "#8D9093",
+            "signature": "#C4CED4",
+            "signature_contrast": 10.64,
+            "complement": "#010101",
+            "on_dark": "#C4CED4",
+            "source": "SAS 2017-2018",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612760,
+      "current_abbreviation": "OKC",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "OKC": {
+          "from": 2008,
+          "to": null
+        },
+        "SEA": {
+          "from": 1967,
+          "to": 2007
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1994,
+          "city": "Seattle",
+          "nickname": "SuperSonics",
+          "display_name": "Seattle SuperSonics",
+          "abbreviation": "SEA",
+          "logo": "SEA1975Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#00843D",
+            "secondary": "#FFFFFF",
+            "tertiary": "#FFCD00",
+            "signature": "#FFCD00",
+            "signature_contrast": 11.33,
+            "complement": "#00843D",
+            "on_dark": "#FFCD00",
+            "source": "SEA 1975-1976",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1995,
+          "to": 2000,
+          "city": "Seattle",
+          "nickname": "SuperSonics",
+          "display_name": "Seattle SuperSonics",
+          "abbreviation": "SEA",
+          "logo": "SEA1995Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#173F35",
+            "secondary": "#FFA400",
+            "tertiary": "#9E2B2F",
+            "signature": "#FFA400",
+            "signature_contrast": 8.56,
+            "complement": "#173F35",
+            "on_dark": "#FFA400",
+            "source": "SEA 1995-1996",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2001,
+          "to": 2007,
+          "city": "Seattle",
+          "nickname": "SuperSonics",
+          "display_name": "Seattle SuperSonics",
+          "abbreviation": "SEA",
+          "logo": "SEA2001Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#00573F",
+            "secondary": "#FFFFFF",
+            "tertiary": "#F6BE00",
+            "signature": "#F6BE00",
+            "signature_contrast": 9.95,
+            "complement": "#00573F",
+            "on_dark": "#F6BE00",
+            "source": "SEA 2001-2002",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2008,
+          "to": null,
+          "city": "Oklahoma City",
+          "nickname": "Thunder",
+          "display_name": "Oklahoma City Thunder",
+          "abbreviation": "OKC",
+          "logo": "OKCLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0072CE",
+            "secondary": "#FFB81C",
+            "tertiary": "#EE2737",
+            "signature": "#EF3B24",
+            "signature_contrast": 4.31,
+            "complement": "#0072CE",
+            "on_dark": "#EF3B24",
+            "source": "OKC 2008-2009",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612761,
+      "current_abbreviation": "TOR",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "TOR": {
+          "from": 1995,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1995,
+          "to": 2007,
+          "city": "Toronto",
+          "nickname": "Raptors",
+          "display_name": "Toronto Raptors",
+          "abbreviation": "TOR",
+          "logo": "TOR1995Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#753BBD",
+            "secondary": "#010101",
+            "tertiary": "#BA0C2F",
+            "signature": "#BA0C2F",
+            "signature_contrast": 2.58,
+            "complement": "#753BBD",
+            "on_dark": "#CD0D34",
+            "source": "TOR 1995-1996",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2008,
+          "to": 2014,
+          "city": "Toronto",
+          "nickname": "Raptors",
+          "display_name": "Toronto Raptors",
+          "abbreviation": "TOR",
+          "logo": "TOR2008Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#BA0C2F",
+            "secondary": "#8D9093",
+            "tertiary": "#010101",
+            "signature": "#BA0C2F",
+            "signature_contrast": 2.58,
+            "complement": "#8D9093",
+            "on_dark": "#CD0D34",
+            "source": "TOR 2008-2009",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2015,
+          "to": 2019,
+          "city": "Toronto",
+          "nickname": "Raptors",
+          "display_name": "Toronto Raptors",
+          "abbreviation": "TOR",
+          "logo": "TOR2015Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#BA0C2F",
+            "secondary": "#888B8D",
+            "tertiary": "#010101",
+            "signature": "#BA0C2F",
+            "signature_contrast": 2.58,
+            "complement": "#888B8D",
+            "on_dark": "#CD0D34",
+            "source": "TOR 2015-2016",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2020,
+          "to": null,
+          "city": "Toronto",
+          "nickname": "Raptors",
+          "display_name": "Toronto Raptors",
+          "abbreviation": "TOR",
+          "logo": "TORLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#BA0C2F",
+            "secondary": "#FFFFFF",
+            "tertiary": "#010101",
+            "signature": "#CE1141",
+            "signature_contrast": 3.06,
+            "complement": "#010101",
+            "on_dark": "#CE1141",
+            "source": "TOR 2020-2021",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612762,
+      "current_abbreviation": "UTA",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "NOJ": {
+          "from": 1974,
+          "to": 1978
+        },
+        "UTA": {
+          "from": 1996,
+          "to": null
+        },
+        "UTH": {
+          "from": 1979,
+          "to": 1995
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1978,
+          "city": "New Orleans",
+          "nickname": "Jazz",
+          "display_name": "New Orleans Jazz",
+          "abbreviation": "NOJ",
+          "logo": "NOJ1974Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#572C5F",
+            "secondary": "#FFC72C",
+            "tertiary": "#046A38",
+            "signature": "#FFC72C",
+            "signature_contrast": 10.9,
+            "complement": "#572C5F",
+            "on_dark": "#FFC72C",
+            "source": "NOJ team-level",
+            "palette_scope": "team",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1979,
+          "to": 1995,
+          "city": "Utah",
+          "nickname": "Jazz",
+          "display_name": "Utah Jazz",
+          "abbreviation": "UTA",
+          "logo": "UTA1979Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#572C5F",
+            "secondary": "#FFC72C",
+            "tertiary": "#046A38",
+            "signature": "#FFC72C",
+            "signature_contrast": 10.9,
+            "complement": "#572C5F",
+            "on_dark": "#FFC72C",
+            "source": "UTA 1979-1980",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1996,
+          "to": 2003,
+          "city": "Utah",
+          "nickname": "Jazz",
+          "display_name": "Utah Jazz",
+          "abbreviation": "UTA",
+          "logo": "UTA1996Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#753BBD",
+            "secondary": "#00A9E0",
+            "tertiary": "#954E4C",
+            "signature": "#00A9E0",
+            "signature_contrast": 6.28,
+            "complement": "#753BBD",
+            "on_dark": "#00A9E0",
+            "source": "UTA 1996-1997",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2004,
+          "to": 2009,
+          "city": "Utah",
+          "nickname": "Jazz",
+          "display_name": "Utah Jazz",
+          "abbreviation": "UTA",
+          "logo": "UTA2004Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0C2340",
+            "secondary": "#8D9093",
+            "tertiary": "#418FDE",
+            "signature": "#418FDE",
+            "signature_contrast": 5.03,
+            "complement": "#0C2340",
+            "on_dark": "#418FDE",
+            "source": "UTA 2004-2005",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2010,
+          "to": 2015,
+          "city": "Utah",
+          "nickname": "Jazz",
+          "display_name": "Utah Jazz",
+          "abbreviation": "UTA",
+          "logo": "UTA2010Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0C2340",
+            "secondary": "#FFA400",
+            "tertiary": "#2C5234",
+            "signature": "#0C2340",
+            "signature_contrast": 1.08,
+            "complement": "#FFA400",
+            "on_dark": "#2469C1",
+            "source": "UTA 2010-2011",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2016,
+          "to": 2021,
+          "city": "Utah",
+          "nickname": "Jazz",
+          "display_name": "Utah Jazz",
+          "abbreviation": "UTA",
+          "logo": "UTA2016Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0C2340",
+            "secondary": "#FFA400",
+            "tertiary": "#2C5234",
+            "signature": "#0C2340",
+            "signature_contrast": 1.08,
+            "complement": "#FFA400",
+            "on_dark": "#2469C1",
+            "source": "UTA 2016-2017",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2022,
+          "to": 2024,
+          "city": "Utah",
+          "nickname": "Jazz",
+          "display_name": "Utah Jazz",
+          "abbreviation": "UTA",
+          "logo": "UTA2022Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0C2340",
+            "secondary": "#FFA400",
+            "tertiary": "#2C5234",
+            "signature": "#0C2340",
+            "signature_contrast": 1.08,
+            "complement": "#FFA400",
+            "on_dark": "#2469C1",
+            "source": "UTA 2016-2017",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2025,
+          "to": null,
+          "city": "Utah",
+          "nickname": "Jazz",
+          "display_name": "Utah Jazz",
+          "abbreviation": "UTA",
+          "logo": "UTALogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0C2340",
+            "secondary": "#FFA400",
+            "tertiary": "#2C5234",
+            "signature": "#002B5C",
+            "signature_contrast": 1.22,
+            "complement": "#FFA400",
+            "on_dark": "#0064D6",
+            "source": "UTA 2016-2017",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612763,
+      "current_abbreviation": "MEM",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "MEM": {
+          "from": 2001,
+          "to": null
+        },
+        "VAN": {
+          "from": 1995,
+          "to": 2000
+        }
+      },
+      "eras": [
+        {
+          "from": 1995,
+          "to": 2000,
+          "city": "Vancouver",
+          "nickname": "Grizzlies",
+          "display_name": "Vancouver Grizzlies",
+          "abbreviation": "VAN",
+          "logo": "VAN1995Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#010101",
+            "secondary": "#00B2A9",
+            "tertiary": "#C8102E",
+            "signature": "#00B2A9",
+            "signature_contrast": 6.43,
+            "complement": "#C8102E",
+            "on_dark": "#00B2A9",
+            "source": "VAN team-level",
+            "palette_scope": "team",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2001,
+          "to": 2003,
+          "city": "Memphis",
+          "nickname": "Grizzlies",
+          "display_name": "Memphis Grizzlies",
+          "abbreviation": "MEM",
+          "logo": "MEM2001Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#010101",
+            "secondary": "#00B2A9",
+            "tertiary": "#C8102E",
+            "signature": "#00B2A9",
+            "signature_contrast": 6.43,
+            "complement": "#C8102E",
+            "on_dark": "#00B2A9",
+            "source": "MEM 2001-2002",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2004,
+          "to": 2017,
+          "city": "Memphis",
+          "nickname": "Grizzlies",
+          "display_name": "Memphis Grizzlies",
+          "abbreviation": "MEM",
+          "logo": "MEM2004Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0C2340",
+            "secondary": "#FFC72C",
+            "tertiary": "#7D9CC0",
+            "signature": "#7D9CC0",
+            "signature_contrast": 5.99,
+            "complement": "#0C2340",
+            "on_dark": "#7D9CC0",
+            "source": "MEM 2004-2005",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": "Beale Street Blue is the Grizzlies' own colour, not the navy"
+          }
+        },
+        {
+          "from": 2018,
+          "to": null,
+          "city": "Memphis",
+          "nickname": "Grizzlies",
+          "display_name": "Memphis Grizzlies",
+          "abbreviation": "MEM",
+          "logo": "MEMLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0C2340",
+            "secondary": "#FFC72C",
+            "tertiary": "#7D9CC0",
+            "signature": "#5D76A9",
+            "signature_contrast": 3.75,
+            "complement": "#0C2340",
+            "on_dark": "#5D76A9",
+            "source": "MEM 2018-2019",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612764,
+      "current_abbreviation": "WAS",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "WAS": {
+          "from": 1974,
+          "to": null
+        },
+        "WSC": {
+          "from": 1974,
+          "to": 1996
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1986,
+          "city": "Washington",
+          "nickname": "Bullets",
+          "display_name": "Washington Bullets",
+          "abbreviation": "WAS",
+          "logo": "WAS1974Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#002F6C",
+            "secondary": "#FFFFFF",
+            "tertiary": "#BA0C2F",
+            "signature": "#002F6C",
+            "signature_contrast": 1.32,
+            "complement": "#BA0C2F",
+            "on_dark": "#0064E6",
+            "source": "WSB 1974-1975",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1987,
+          "to": 1996,
+          "city": "Washington",
+          "nickname": "Bullets",
+          "display_name": "Washington Bullets",
+          "abbreviation": "WAS",
+          "logo": "WAS1987Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#D50032",
+            "secondary": "#FFFFFF",
+            "tertiary": "#003DA5",
+            "signature": "#003DA5",
+            "signature_contrast": 1.79,
+            "complement": "#D50032",
+            "on_dark": "#005BF7",
+            "source": "WSB 1987-1988",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1997,
+          "to": 2006,
+          "city": "Washington",
+          "nickname": "Wizards",
+          "display_name": "Washington Wizards",
+          "abbreviation": "WAS",
+          "logo": "WAS1997Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#236192",
+            "secondary": "#010101",
+            "tertiary": "#8F654D",
+            "signature": "#236192",
+            "signature_contrast": 2.59,
+            "complement": "#8F654D",
+            "on_dark": "#276CA2",
+            "source": "WAS 1997-1998",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2007,
+          "to": 2010,
+          "city": "Washington",
+          "nickname": "Wizards",
+          "display_name": "Washington Wizards",
+          "abbreviation": "WAS",
+          "logo": "WAS2007Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#236192",
+            "secondary": "#010101",
+            "tertiary": "#896C4C",
+            "signature": "#236192",
+            "signature_contrast": 2.59,
+            "complement": "#896C4C",
+            "on_dark": "#276CA2",
+            "source": "WAS 2007-2008",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2011,
+          "to": 2014,
+          "city": "Washington",
+          "nickname": "Wizards",
+          "display_name": "Washington Wizards",
+          "abbreviation": "WAS",
+          "logo": "WAS2011Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#C8102E",
+            "secondary": "#8D9093",
+            "tertiary": "#0C2340",
+            "signature": "#0C2340",
+            "signature_contrast": 1.08,
+            "complement": "#C8102E",
+            "on_dark": "#2469C1",
+            "source": "WAS 2011-2012",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2015,
+          "to": null,
+          "city": "Washington",
+          "nickname": "Wizards",
+          "display_name": "Washington Wizards",
+          "abbreviation": "WAS",
+          "logo": "WASLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#C8102E",
+            "secondary": "#8D9093",
+            "tertiary": "#0C2340",
+            "signature": "#002B5C",
+            "signature_contrast": 1.22,
+            "complement": "#C8102E",
+            "on_dark": "#0064D6",
+            "source": "WAS 2014-2015",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612765,
+      "current_abbreviation": "DET",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "DET": {
+          "from": 1957,
+          "to": null
+        }
+      },
+      "eras": [
+        {
+          "from": 1976,
+          "to": 1977,
+          "city": "Detroit",
+          "nickname": "Pistons",
+          "display_name": "Detroit Pistons",
+          "abbreviation": "DET",
+          "logo": "DET1975Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0072CE",
+            "secondary": "#FFFFFF",
+            "tertiary": "#F9423A",
+            "signature": "#0072CE",
+            "signature_contrast": 3.48,
+            "complement": "#F9423A",
+            "on_dark": "#0072CE",
+            "source": "DET 1975-1976",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1978,
+          "to": 1995,
+          "city": "Detroit",
+          "nickname": "Pistons",
+          "display_name": "Detroit Pistons",
+          "abbreviation": "DET",
+          "logo": "DET1978Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0072CE",
+            "secondary": "#FFFFFF",
+            "tertiary": "#F9423A",
+            "signature": "#0072CE",
+            "signature_contrast": 3.48,
+            "complement": "#F9423A",
+            "on_dark": "#0072CE",
+            "source": "DET 1975-1976",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1996,
+          "to": 2000,
+          "city": "Detroit",
+          "nickname": "Pistons",
+          "display_name": "Detroit Pistons",
+          "abbreviation": "DET",
+          "logo": "DET1996Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#006271",
+            "secondary": "#FFA400",
+            "tertiary": "#9D2235",
+            "signature": "#006271",
+            "signature_contrast": 2.42,
+            "complement": "#FFA400",
+            "on_dark": "#007485",
+            "source": "DET 1996-1997",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2001,
+          "to": 2004,
+          "city": "Detroit",
+          "nickname": "Pistons",
+          "display_name": "Detroit Pistons",
+          "abbreviation": "DET",
+          "logo": "DET2001Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#003DA5",
+            "secondary": "#FFFFFF",
+            "tertiary": "#D50032",
+            "signature": "#003DA5",
+            "signature_contrast": 1.79,
+            "complement": "#D50032",
+            "on_dark": "#005BF7",
+            "source": "DET 2001-2002",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2005,
+          "to": 2016,
+          "city": "Detroit",
+          "nickname": "Pistons",
+          "display_name": "Detroit Pistons",
+          "abbreviation": "DET",
+          "logo": "DET2005Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#003DA5",
+            "secondary": "#FFFFFF",
+            "tertiary": "#D50032",
+            "signature": "#003DA5",
+            "signature_contrast": 1.79,
+            "complement": "#D50032",
+            "on_dark": "#005BF7",
+            "source": "DET 2005-2006",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2017,
+          "to": null,
+          "city": "Detroit",
+          "nickname": "Pistons",
+          "display_name": "Detroit Pistons",
+          "abbreviation": "DET",
+          "logo": "DETLogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#1D4289",
+            "secondary": "#FFFFFF",
+            "tertiary": "#C8102E",
+            "signature": "#1D42BA",
+            "signature_contrast": 2.06,
+            "complement": "#C8102E",
+            "on_dark": "#355DDF",
+            "source": "DET 2017-2018",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "team_id": 1610612766,
+      "current_abbreviation": "CHA",
+      "identity_source": "supabase:team_history",
+      "aliases": {
+        "CHA": {
+          "from": 2004,
+          "to": null
+        },
+        "CHH": {
+          "from": 1988,
+          "to": 2001
+        }
+      },
+      "eras": [
+        {
+          "from": 1988,
+          "to": 1988,
+          "city": "Charlotte",
+          "nickname": "Hornets",
+          "display_name": "Charlotte Hornets",
+          "abbreviation": "CHH",
+          "logo": "CHH1988Logo",
+          "logo_format": "raster",
+          "boundary_source": "sportslogos",
+          "asset_present": true,
+          "colors": {
+            "primary": "#00778B",
+            "secondary": "#FFFFFF",
+            "tertiary": "#280071",
+            "signature": "#00778B",
+            "signature_contrast": 3.25,
+            "complement": "#280071",
+            "on_dark": "#00778B",
+            "source": "CHH team-level",
+            "palette_scope": "team",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 1989,
+          "to": 2001,
+          "city": "Charlotte",
+          "nickname": "Hornets",
+          "display_name": "Charlotte Hornets",
+          "abbreviation": "CHH",
+          "logo": "CHH1989Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#00778B",
+            "secondary": "#FFFFFF",
+            "tertiary": "#280071",
+            "signature": "#00778B",
+            "signature_contrast": 3.25,
+            "complement": "#280071",
+            "on_dark": "#00778B",
+            "source": "CHH team-level",
+            "palette_scope": "team",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2004,
+          "to": 2011,
+          "city": "Charlotte",
+          "nickname": "Bobcats",
+          "display_name": "Charlotte Bobcats",
+          "abbreviation": "CHA",
+          "logo": "CHA2004Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#F9423A",
+            "secondary": "#1B365D",
+            "tertiary": "#8D9093",
+            "signature": "#F9423A",
+            "signature_contrast": 4.75,
+            "complement": "#1B365D",
+            "on_dark": "#F9423A",
+            "source": "CHA 2004-2005",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": "the Bobcats were orange; navy was secondary"
+          }
+        },
+        {
+          "from": 2012,
+          "to": 2013,
+          "city": "Charlotte",
+          "nickname": "Bobcats",
+          "display_name": "Charlotte Bobcats",
+          "abbreviation": "CHA",
+          "logo": "CHA2012Logo",
+          "logo_format": "svg",
+          "boundary_source": "logopedia",
+          "asset_present": true,
+          "colors": {
+            "primary": "#0C2340",
+            "secondary": "#888B8D",
+            "tertiary": "#E35205",
+            "signature": "#0C2340",
+            "signature_contrast": 1.08,
+            "complement": "#E35205",
+            "on_dark": "#2469C1",
+            "source": "CHA 2012-2013",
+            "palette_scope": "era",
+            "needs_review": false,
+            "note": null
+          }
+        },
+        {
+          "from": 2014,
+          "to": null,
+          "city": "Charlotte",
+          "nickname": "Hornets",
+          "display_name": "Charlotte Hornets",
+          "abbreviation": "CHA",
+          "logo": "CHALogo",
+          "logo_format": "svg",
+          "boundary_source": "nba-cdn",
+          "asset_present": true,
+          "colors": {
+            "primary": "#00778B",
+            "secondary": "#FFFFFF",
+            "tertiary": "#211747",
+            "signature": "#00788C",
+            "signature_contrast": 3.29,
+            "complement": "#211747",
+            "on_dark": "#00788C",
+            "source": "CHO team-level",
+            "palette_scope": "team",
+            "needs_review": false,
+            "note": null
+          }
+        }
+      ]
+    }
+  ]
+}

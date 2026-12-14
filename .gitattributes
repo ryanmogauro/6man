@@ -1,0 +1,23 @@
+# Keep Xcode project files from being mangled by merge drivers or line-ending rewrites.
+*.pbxproj          text eol=lf merge=union linguist-generated=true
+*.xcscheme         text eol=lf
+*.xcworkspacedata  text eol=lf
+*.plist            text eol=lf
+Package.resolved   text eol=lf linguist-generated=true
+
+*.swift            text eol=lf
+*.md               text eol=lf
+*.json             text eol=lf
+*.py               text eol=lf
+
+# Binary assets: never diff or normalise.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.pdf   binary
+*.svg   text eol=lf
+
+# Keep the asset catalog out of language statistics so the repo reads as Swift.
+"ios/Bird App/Assets.xcassets/**" linguist-vendored=true
+
+*.go               text eol=lf

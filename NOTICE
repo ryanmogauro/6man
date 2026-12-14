@@ -1,0 +1,12 @@
+The MIT license in LICENSE covers the source code in this repository. It does not
+cover the following, which belong to their respective owners:
+
+- Team, league, conference, college and broadcaster names, logos, wordmarks,
+  trophies and color palettes, including those in ios/Bird App/Assets.xcassets.
+  They are included to identify real teams and organizations. No rights to them
+  are granted.
+- Statistics, news, video, images and other content obtained at runtime from
+  third-party services. Each is subject to that provider's own terms.
+
+This project is not affiliated with, endorsed by, or sponsored by the NBA, the
+NCAA, any team, or any data provider.

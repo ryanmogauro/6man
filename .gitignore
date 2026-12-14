@@ -1,0 +1,39 @@
+# macOS / editors
+.DS_Store
+._*
+.idea/
+*.swp
+
+# Secrets and local config
+.env*
+*.pem
+*.p8
+*.p12
+*.mobileprovision
+
+# AI assistant local state
+.claude/
+
+# Xcode and Swift
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+*.moved-aside
+build/
+DerivedData/
+.build/
+.swiftpm/
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.xcarchive
+
+# Go
+/api/server
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars

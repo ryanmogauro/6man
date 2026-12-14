@@ -1,0 +1,61 @@
+name: CI
+
+# Runs on every pull request. Only the side that changed is built, and the
+# "required" job at the bottom is the single check branch protection waits on.
+# A workflow-level paths filter would leave a skipped required check pending
+# forever, which is why the filtering happens inside the workflow.
+#
+# Fork pull requests run this too, so nothing here may use secrets or AWS.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      api: ${{ steps.diff.outputs.api }}
+      ios: ${{ steps.diff.outputs.ios }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          files="$(git diff --name-only "$BASE...HEAD")"
+          for side in api ios; do
+            if grep -qE "^($side|\.github/workflows)/" <<<"$files"; then
+              echo "$side=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "$side=false" >> "$GITHUB_OUTPUT"
+            fi
+          done
+
+  api:
+    needs: changes
+    if: needs.changes.outputs.api == 'true'
+    uses: ./.github/workflows/api-ci.yml
+
+  ios:
+    needs: changes
+    if: needs.changes.outputs.ios == 'true'
+    uses: ./.github/workflows/ios-ci.yml
+
+  required:
+    needs: [changes, api, ios]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail if any job failed or was cancelled
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1

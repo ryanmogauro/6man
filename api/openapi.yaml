@@ -1,0 +1,4812 @@
+openapi: 3.1.0
+info:
+  title: Bird API
+  version: 1.0.0
+  description: |-
+    NBA players, teams, games, stats, standings and news.
+
+    Live updates are also available over WebSockets at /ws/games and /ws/games/{id}, which OpenAPI cannot describe.
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: http://localhost:8080
+paths:
+  /healthz:
+    get:
+      tags:
+        - Health
+      summary: Liveness check
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                properties:
+                  status:
+                    type: string
+  /players:
+    get:
+      tags:
+        - Players
+      summary: List players
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          description: Maximum results. 0, a negative number or a non-number removes the limit.
+          schema:
+            type: integer
+            default: 100
+        - name: search
+          in: query
+          required: false
+          description: Case-insensitive substring of full_name.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PlayerSearch'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /players/search:
+    get:
+      tags:
+        - Players
+      summary: Search players by name
+      parameters:
+        - name: query
+          in: query
+          required: true
+          description: Case-insensitive substring of full_name.
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          description: Values outside 1-100 are ignored and 50 is used.
+          schema:
+            type: integer
+            default: 50
+            minimum: 1
+            maximum: 100
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PlayerSearch'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /players/{id}:
+    get:
+      tags:
+        - Players
+      summary: Player overview
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Player ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - player
+                  - last_five_games
+                  - awards
+                  - current_team
+                  - recent_season
+                  - current_injury
+                properties:
+                  player:
+                    $ref: '#/components/schemas/Player'
+                  last_five_games:
+                    type:
+                      - array
+                      - "null"
+                    items:
+                      $ref: '#/components/schemas/PlayerLastFiveGames'
+                  awards:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/RawPlayerAward'
+                  current_team:
+                    anyOf:
+                      - $ref: '#/components/schemas/PlayerCurrentTeam'
+                      - type: "null"
+                  recent_season:
+                    anyOf:
+                      - $ref: '#/components/schemas/PlayerRecentSeason'
+                      - type: "null"
+                  current_injury:
+                    anyOf:
+                      - $ref: '#/components/schemas/PlayerCurrentInjury'
+                      - type: "null"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /players/{id}/awards:
+    get:
+      tags:
+        - Players
+      summary: Awards grouped by title
+      description: Order is not stable. award_title and category are empty strings for titles the server has no mapping for.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Player ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PlayerAward'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /players/{id}/seasons:
+    get:
+      tags:
+        - Players
+      summary: Most recent season overview
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Player ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlayerSeasonOverview'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /players/{id}/seasons/{season}:
+    get:
+      tags:
+        - Players
+      summary: Game logs, averages and awards for a season
+      description: Game logs cover the given season ID and the one after it (the playoffs). Stats and awards cover only the given ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Player ID
+          schema:
+            type: integer
+        - name: season
+          in: path
+          required: true
+          description: 'Season ID: the season''s start year followed by a phase digit, 0 for the regular season (20250 is 2025-26).'
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - game_logs_by_season
+                  - stats
+                  - awards
+                properties:
+                  game_logs_by_season:
+                    type:
+                      - array
+                      - "null"
+                    items:
+                      $ref: '#/components/schemas/PlayerSeasonGameLog'
+                  stats:
+                    anyOf:
+                      - $ref: '#/components/schemas/PlayerSeasonStats'
+                      - type: "null"
+                  awards:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PlayerSeasonAward'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /players/{id}/seasons/{season}/game-logs:
+    get:
+      tags:
+        - Players
+      summary: Raw game logs for a season
+      description: Ratings, advanced metrics and starter fields may be null or false here.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Player ID
+          schema:
+            type: integer
+        - name: season
+          in: path
+          required: true
+          description: 'Season ID: the season''s start year followed by a phase digit, 0 for the regular season (20250 is 2025-26).'
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PlayerGameLog'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /players/{id}/games/{game_id}:
+    get:
+      tags:
+        - Players
+      summary: One game log with shot chart
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Player ID
+          schema:
+            type: integer
+        - name: game_id
+          in: path
+          required: true
+          description: Game ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - game_log
+                  - shots
+                properties:
+                  game_log:
+                    $ref: '#/components/schemas/PlayerGameLog'
+                  shots:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PlayerGameShotChart'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /players/{id}/career/highs:
+    get:
+      tags:
+        - Players
+      summary: Career highs
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Player ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PlayerCareerHigh'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /players/{id}/career/totals:
+    get:
+      tags:
+        - Players
+      summary: Career totals
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Player ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlayerCareerTotals'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /players/{id}/career/stats:
+    get:
+      tags:
+        - Players
+      summary: Totals, highs, best games and best seasons
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Player ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - career_totals
+                  - career_highs
+                  - top_performances
+                  - top_seasons
+                properties:
+                  career_totals:
+                    $ref: '#/components/schemas/PlayerCareerTotals'
+                  career_highs:
+                    type:
+                      - array
+                      - "null"
+                    items:
+                      $ref: '#/components/schemas/PlayerCareerHigh'
+                  top_performances:
+                    type:
+                      - array
+                      - "null"
+                    items:
+                      $ref: '#/components/schemas/PlayerTopPerformance'
+                  top_seasons:
+                    type:
+                      - array
+                      - "null"
+                    items:
+                      $ref: '#/components/schemas/PlayerTopSeason'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /players/{id}/career/top-performances:
+    get:
+      tags:
+        - Players
+      summary: Top 25 games by 6man rating
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Player ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PlayerTopPerformance'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /players/{id}/injuries:
+    get:
+      tags:
+        - Players
+      summary: Injury history
+      description: A player with no injuries gets a 404.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Player ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PlayerInjury'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /players/{id}/disciplinary:
+    get:
+      tags:
+        - Players
+      summary: Disciplinary history
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Player ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PlayerDisciplinary'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /players/{id}/transactions:
+    get:
+      tags:
+        - Players
+      summary: Movements and trades
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Player ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - movements
+                  - trades
+                properties:
+                  movements:
+                    type:
+                      - array
+                      - "null"
+                    items:
+                      $ref: '#/components/schemas/PlayerMovement'
+                  trades:
+                    type:
+                      - array
+                      - "null"
+                    items:
+                      $ref: '#/components/schemas/PlayerTrade'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /players/{id}/transactions/movement:
+    get:
+      tags:
+        - Players
+      summary: Movement history
+      description: When there are no rows the status is 404 and the body is an error object immediately followed by `null`, which is not valid JSON.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Player ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PlayerMovement'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /players/{id}/transactions/trades:
+    get:
+      tags:
+        - Players
+      summary: Trade history
+      description: When there are no rows the status is 404 and the body is an error object immediately followed by `null`, which is not valid JSON.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Player ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PlayerTrade'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /teams:
+    get:
+      tags:
+        - Teams
+      summary: List teams
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          description: Maximum results. 0, a negative number or a non-number removes the limit.
+          schema:
+            type: integer
+            default: 100
+        - name: search
+          in: query
+          required: false
+          description: Case-insensitive substring of full_name.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Team'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /teams/{id}:
+    get:
+      tags:
+        - Teams
+      summary: Team overview
+      description: An unknown team ID returns 200 with a null team. standings is the team and its conference neighbours.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Team ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - team
+                  - last_five_games
+                  - season_ranks
+                  - standings
+                  - coaches
+                  - awards
+                  - next_game
+                  - top_players
+                properties:
+                  team:
+                    anyOf:
+                      - $ref: '#/components/schemas/Team'
+                      - type: "null"
+                  last_five_games:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TeamGame'
+                  season_ranks:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TeamSeasonConferenceRank'
+                  standings:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TeamStandings'
+                  coaches:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TeamCoach'
+                  awards:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TeamAward'
+                  next_game:
+                    anyOf:
+                      - $ref: '#/components/schemas/NextGame'
+                      - type: "null"
+                  top_players:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TeamTopPlayer'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /teams/{id}/roster/{season}:
+    get:
+      tags:
+        - Teams
+      summary: Roster and coaches for a season
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Team ID
+          schema:
+            type: integer
+        - name: season
+          in: path
+          required: true
+          description: 'Season ID: the season''s start year followed by a phase digit, 0 for the regular season (20250 is 2025-26).'
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - roster
+                  - coaches
+                properties:
+                  roster:
+                    type:
+                      - array
+                      - "null"
+                    items:
+                      $ref: '#/components/schemas/TeamRosterPlayer'
+                  coaches:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TeamCoach'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /teams/{id}/retired-jerseys:
+    get:
+      tags:
+        - Teams
+      summary: Retired jerseys
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Team ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RetiredJersey'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /teams/{id}/games/{season}:
+    get:
+      tags:
+        - Teams
+      summary: Schedule and results for a season
+      description: Takes a year, not a season ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Team ID
+          schema:
+            type: integer
+        - name: season
+          in: path
+          required: true
+          description: Season start year, for example 2025 for 2025-26.
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - live_game
+                  - upcoming_regular_season
+                  - past_regular_season
+                  - past_playoffs
+                properties:
+                  live_game:
+                    anyOf:
+                      - $ref: '#/components/schemas/TeamSeasonGame'
+                      - type: "null"
+                  upcoming_regular_season:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TeamSeasonGame'
+                  past_regular_season:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TeamSeasonGame'
+                  past_playoffs:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TeamSeasonGame'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /teams/{id}/draft-history:
+    get:
+      tags:
+        - Teams
+      summary: Draft history
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Team ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TeamDraftPick'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /teams/{id}/history:
+    get:
+      tags:
+        - Teams
+      summary: Retired jerseys and franchise leaders
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Team ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - retired_jerseys
+                  - franchise_leaders
+                properties:
+                  retired_jerseys:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/RetiredJersey'
+                  franchise_leaders:
+                    type:
+                      - array
+                      - "null"
+                    items:
+                      $ref: '#/components/schemas/FranchiseLeader'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /draft/{season}:
+    get:
+      tags:
+        - Draft
+      summary: Draft picks for a year
+      parameters:
+        - name: season
+          in: path
+          required: true
+          description: Draft year.
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DraftPick'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /games:
+    get:
+      tags:
+        - Games
+      summary: Games on a date
+      parameters:
+        - name: date
+          in: query
+          required: true
+          description: Game date, YYYY-MM-DD.
+          schema:
+            type: string
+            format: date
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type:
+                  - array
+                  - "null"
+                items:
+                  $ref: '#/components/schemas/GameWithTeams'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /games/{id}:
+    get:
+      tags:
+        - Games
+      summary: One game
+      description: An unknown game ID returns 500.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Game ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Game'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /games/{id}/detailed:
+    post:
+      tags:
+        - Games
+      summary: Game detail for the given teams and status
+      description: A read, despite being a POST, so no API key is needed. Live and final statuses add player logs, scorebox and odds. Upcoming adds odds, standings and each team's last five games. Any other status returns only the game and metadata.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Game ID
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - home_team_id
+                - away_team_id
+                - status
+              properties:
+                home_team_id:
+                  type: integer
+                  format: int64
+                away_team_id:
+                  type: integer
+                  format: int64
+                status:
+                  type: string
+                  examples:
+                    - Upcoming
+                    - Live
+                    - Final
+                    - Final/OT
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - game
+                  - metadata
+                  - home_team_id
+                  - away_team_id
+                  - status
+                properties:
+                  game:
+                    $ref: '#/components/schemas/Game'
+                  metadata:
+                    $ref: '#/components/schemas/GameMetadata'
+                  home_team_id:
+                    type: integer
+                  away_team_id:
+                    type: integer
+                  status:
+                    type: string
+                  home_team_player_logs:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PlayerGameLogWithName'
+                  away_team_player_logs:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PlayerGameLogWithName'
+                  scorebox:
+                    anyOf:
+                      - $ref: '#/components/schemas/Scorebox'
+                      - type: "null"
+                  pregame_odds:
+                    $ref: '#/components/schemas/PregameOdds'
+                  live_odds:
+                    $ref: '#/components/schemas/LiveOdds'
+                  standings:
+                    $ref: '#/components/schemas/GameTeamStandings'
+                  last_five_games:
+                    type: object
+                    properties:
+                      home_team:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/TeamGame'
+                      away_team:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/TeamGame'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /games/{id}/upcoming-lineup:
+    get:
+      tags:
+        - Games
+      summary: Expected starters
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Game ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type:
+                  - array
+                  - "null"
+                items:
+                  $ref: '#/components/schemas/ExpectedStarter'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /games/{id}/team-stats:
+    get:
+      tags:
+        - Games
+      summary: Both teams' box and advanced stats
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Game ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GameTeamStats'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /games/playoffs/{season_id}:
+    get:
+      tags:
+        - Games
+      summary: Playoff series
+      parameters:
+        - name: season_id
+          in: path
+          required: true
+          description: Playoff season ID, ending in 1 (20241 is the 2024-25 playoffs).
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PlayoffSeries'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /games/top-performances/{date}:
+    get:
+      tags:
+        - Games
+      summary: Top performances on a calendar day across seasons
+      parameters:
+        - name: date
+          in: path
+          required: true
+          description: Month and day, MM-DD.
+          schema:
+            type: string
+            pattern: ^\d{2}-\d{2}$
+            examples:
+              - 04-18
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PlayerGameLogWithName'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /games/{id}/highlights:
+    post:
+      tags:
+        - Games
+      summary: Set a game's highlight link
+      description: The game is taken from game_id in the body; the path ID is ignored.
+      security:
+        - writeKey: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Game ID
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddGameHighlightRequest'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                properties:
+                  message:
+                    type: string
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "401":
+          description: Missing or wrong X-API-Key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "503":
+          description: Not configured
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /stats/leaders/{year}:
+    get:
+      tags:
+        - Stats
+      summary: Top three players in each category
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: Season start year, for example 2025 for 2025-26.
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type:
+                  - array
+                  - "null"
+                items:
+                  $ref: '#/components/schemas/StatLeader'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /stats/leaders/{year}/ppg:
+    get:
+      tags:
+        - Stats
+      summary: Top 30 players by points per game
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: Season start year, for example 2025 for 2025-26.
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type:
+                  - array
+                  - "null"
+                items:
+                  $ref: '#/components/schemas/PlayerStatRanking'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /stats/leaders/{year}/apg:
+    get:
+      tags:
+        - Stats
+      summary: Top 30 players by assists per game
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: Season start year, for example 2025 for 2025-26.
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type:
+                  - array
+                  - "null"
+                items:
+                  $ref: '#/components/schemas/PlayerStatRanking'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /stats/leaders/{year}/rpg:
+    get:
+      tags:
+        - Stats
+      summary: Top 30 players by rebounds per game
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: Season start year, for example 2025 for 2025-26.
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type:
+                  - array
+                  - "null"
+                items:
+                  $ref: '#/components/schemas/PlayerStatRanking'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /stats/leaders/{year}/spg:
+    get:
+      tags:
+        - Stats
+      summary: Top 30 players by steals per game
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: Season start year, for example 2025 for 2025-26.
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type:
+                  - array
+                  - "null"
+                items:
+                  $ref: '#/components/schemas/PlayerStatRanking'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /stats/leaders/{year}/bpg:
+    get:
+      tags:
+        - Stats
+      summary: Top 30 players by blocks per game
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: Season start year, for example 2025 for 2025-26.
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type:
+                  - array
+                  - "null"
+                items:
+                  $ref: '#/components/schemas/PlayerStatRanking'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /stats/leaders/{year}/topg:
+    get:
+      tags:
+        - Stats
+      summary: Top 30 players by turnovers per game
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: Season start year, for example 2025 for 2025-26.
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type:
+                  - array
+                  - "null"
+                items:
+                  $ref: '#/components/schemas/PlayerStatRanking'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /stats/leaders/{year}/fgapg:
+    get:
+      tags:
+        - Stats
+      summary: Top 30 players by field goal attempts per game
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: Season start year, for example 2025 for 2025-26.
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type:
+                  - array
+                  - "null"
+                items:
+                  $ref: '#/components/schemas/PlayerStatRanking'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /stats/leaders/{year}/3fgapg:
+    get:
+      tags:
+        - Stats
+      summary: Top 30 players by three-point attempts per game
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: Season start year, for example 2025 for 2025-26.
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type:
+                  - array
+                  - "null"
+                items:
+                  $ref: '#/components/schemas/PlayerStatRanking'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /stats/leaders/{year}/fgp:
+    get:
+      tags:
+        - Stats
+      summary: Top 30 players by field goal percentage
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: Season start year, for example 2025 for 2025-26.
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type:
+                  - array
+                  - "null"
+                items:
+                  $ref: '#/components/schemas/PlayerStatRanking'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /stats/leaders/{year}/ftapg:
+    get:
+      tags:
+        - Stats
+      summary: Top 30 players by free throw attempts per game
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: Season start year, for example 2025 for 2025-26.
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type:
+                  - array
+                  - "null"
+                items:
+                  $ref: '#/components/schemas/PlayerStatRanking'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /stats/teams/leaders/{year}:
+    get:
+      tags:
+        - Stats
+      summary: Top three teams in each category
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: Season start year, for example 2025 for 2025-26.
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type:
+                  - array
+                  - "null"
+                items:
+                  $ref: '#/components/schemas/TeamStatLeader'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /stats/teams/leaders/{year}/{stat}:
+    get:
+      tags:
+        - Stats
+      summary: All teams ranked by one stat
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: Season start year, for example 2025 for 2025-26.
+          schema:
+            type: integer
+        - name: stat
+          in: path
+          required: true
+          schema:
+            type: string
+            enum:
+              - ppg
+              - oppg
+              - apg
+              - rpg
+              - spg
+              - bpg
+              - topg
+              - fgapg
+              - 3fgapg
+              - ftapg
+              - fgp
+              - fg3p
+              - ftp
+              - tsp
+              - efgp
+              - ortg
+              - drtg
+              - nrtg
+              - pace
+              - 6man
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type:
+                  - array
+                  - "null"
+                items:
+                  $ref: '#/components/schemas/TeamStatRanking'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "404":
+          description: Unknown stat. The body also lists the valid keys in `available`.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /standings/season/{seasonId}:
+    get:
+      tags:
+        - Standings
+      summary: Full standings rows
+      parameters:
+        - name: seasonId
+          in: path
+          required: true
+          description: 'Season ID: the season''s start year followed by a phase digit, 0 for the regular season (20250 is 2025-26).'
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type:
+                  - array
+                  - "null"
+                items:
+                  $ref: '#/components/schemas/Standing'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /standings/league/{seasonId}:
+    get:
+      tags:
+        - Standings
+      summary: Standings by conference
+      parameters:
+        - name: seasonId
+          in: path
+          required: true
+          description: 'Season ID: the season''s start year followed by a phase digit, 0 for the regular season (20250 is 2025-26).'
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type:
+                  - array
+                  - "null"
+                items:
+                  $ref: '#/components/schemas/LeagueStanding'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /news/reddit:
+    get:
+      tags:
+        - News
+      summary: Top posts from r/nba
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          description: Number of posts.
+          schema:
+            type: integer
+            default: 25
+            minimum: 1
+            maximum: 100
+        - name: t
+          in: query
+          required: false
+          description: Time window.
+          schema:
+            type: string
+            default: day
+            enum:
+              - hour
+              - day
+              - week
+              - month
+              - year
+              - all
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/redditPost'
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "502":
+          description: Upstream request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "503":
+          description: Not configured
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /news/articles:
+    get:
+      tags:
+        - News
+      summary: NBA headlines from ESPN
+      description: Cached in memory. If ESPN is unavailable, the last fetched articles are served.
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/NewsArticle'
+        "502":
+          description: Upstream request failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags:
+        - News
+      summary: Store a news article
+      description: 'Every field is required, and because of that is_featured must be true: false is rejected as missing. Stored articles are not returned by GET /news/articles. The success message mentions a game highlight.'
+      security:
+        - writeKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddNewsArticleReq'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                properties:
+                  message:
+                    type: string
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "401":
+          description: Missing or wrong X-API-Key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "500":
+          description: Server or database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        "503":
+          description: Not configured
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  securitySchemes:
+    writeKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  schemas:
+    Error:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
+    AddGameHighlightRequest:
+      type: object
+      required:
+        - game_id
+        - highlight_link
+      properties:
+        game_id:
+          type: integer
+          format: int64
+        highlight_link:
+          type: string
+    AddNewsArticleReq:
+      type: object
+      required:
+        - title
+        - link
+        - published_at
+        - source
+        - image_url
+        - is_featured
+      properties:
+        title:
+          type: string
+        link:
+          type: string
+        published_at:
+          type: string
+          format: date-time
+        source:
+          type: string
+        image_url:
+          type: string
+        is_featured:
+          type: boolean
+    Arena:
+      type: object
+      required:
+        - arena_id
+        - arena_name
+        - city
+        - state
+        - capacity
+        - year_opened
+        - address
+      properties:
+        arena_id:
+          type: integer
+          format: int64
+        arena_name:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        capacity:
+          type: integer
+        year_opened:
+          type: integer
+        address:
+          type: string
+    College:
+      type: object
+      required:
+        - college_id
+        - name
+        - is_college
+      properties:
+        college_id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        is_college:
+          type: boolean
+    Country:
+      type: object
+      required:
+        - country_id
+        - iso2
+        - alpha3
+      properties:
+        country_id:
+          type: integer
+          format: int64
+        iso2:
+          type: string
+        alpha3:
+          type: string
+    DraftPick:
+      type: object
+      required:
+        - id
+        - player_id
+        - season
+        - round_number
+        - round_pick
+        - overall_pick
+        - team_id
+        - player_name
+        - abbreviation
+        - organization
+      properties:
+        id:
+          type: integer
+          format: int64
+        player_id:
+          type:
+            - integer
+            - "null"
+          format: int64
+        season:
+          type: string
+        round_number:
+          type: integer
+        round_pick:
+          type: integer
+        overall_pick:
+          type: integer
+        team_id:
+          type: string
+        player_name:
+          type: string
+        abbreviation:
+          type: string
+        organization:
+          type:
+            - string
+            - "null"
+          description: Organization is the college or club the player came from; may be null.
+    ExpectedStarter:
+      type: object
+      required:
+        - player_id
+        - position
+        - last_name
+        - jersey
+        - team_id
+      properties:
+        player_id:
+          type: integer
+          format: int64
+        position:
+          type: string
+        last_name:
+          type: string
+        jersey:
+          type:
+            - integer
+            - "null"
+        team_id:
+          type: integer
+          format: int64
+    FranchiseLeader:
+      type: object
+      required:
+        - stat_category
+        - player_id
+        - player_name
+        - stat_total
+      properties:
+        stat_category:
+          type: string
+        player_id:
+          type: integer
+          format: int64
+        player_name:
+          type: string
+        stat_total:
+          type: integer
+    Game:
+      type: object
+      required:
+        - game_id
+        - season_id
+        - season_type
+        - game_date
+        - home_team_id
+        - away_team_id
+        - home_score
+        - away_score
+        - status
+        - updated_at
+      properties:
+        game_id:
+          type: integer
+          format: int64
+        season_id:
+          type: integer
+        season_type:
+          type: integer
+          description: 1 = Regular, 2 = Play-In, 3 = Playoffs
+        game_date:
+          type: string
+          format: date-time
+        home_team_id:
+          type: integer
+        away_team_id:
+          type: integer
+        home_score:
+          type: integer
+        away_score:
+          type: integer
+        arena_id:
+          type: integer
+        period:
+          type: integer
+        clock:
+          type: string
+        status:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+    GameMetadata:
+      type: object
+      properties:
+        attendance:
+          type: integer
+        national_network:
+          type: string
+        date_string:
+          type: string
+        refereess:
+          type: string
+        highlight_link:
+          type: string
+        arena_name:
+          type: string
+        arena_city:
+          type: string
+        arena_state:
+          type: string
+        arena_capacity:
+          type: integer
+        year_opened:
+          type: integer
+        year_closed:
+          type: integer
+        address:
+          type: string
+    GameTeamStandings:
+      type: object
+      properties:
+        home_team_standings:
+          $ref: '#/components/schemas/TeamStandingsInfo'
+        away_team_standings:
+          $ref: '#/components/schemas/TeamStandingsInfo'
+    GameTeamStats:
+      type: object
+      required:
+        - game_id
+        - home_team_id
+        - away_team_id
+        - box_stats_partial
+      properties:
+        game_id:
+          type: integer
+          format: int64
+        home_team_id:
+          type: integer
+          format: int64
+        away_team_id:
+          type: integer
+          format: int64
+        home_score:
+          type: integer
+          description: The official score, authoritative over the summed logs.
+        away_score:
+          type: integer
+        box_stats_partial:
+          type: boolean
+          description: True when the summed logs don't match the official score, in which case clients should present the totals as provisional.
+        home:
+          $ref: '#/components/schemas/TeamBoxStats'
+        away:
+          $ref: '#/components/schemas/TeamBoxStats'
+        home_advanced:
+          $ref: '#/components/schemas/TeamAdvancedStats'
+        away_advanced:
+          $ref: '#/components/schemas/TeamAdvancedStats'
+    GameWithTeams:
+      type: object
+      required:
+        - game_id
+        - season_id
+        - season_type
+        - game_date
+        - home_team_id
+        - away_team_id
+        - status
+        - national_broadcaster
+        - updated_at
+        - home_team_abbreviation
+        - away_team_abbreviation
+        - home_team_nickname
+        - away_team_nickname
+        - description
+        - series_score_text
+      properties:
+        game_id:
+          type: integer
+          format: int64
+        season_id:
+          type: integer
+        season_type:
+          type: integer
+          description: 1 = Regular, 2 = Play-In, 3 = Playoffs
+        game_date:
+          type: string
+          format: date-time
+        home_team_id:
+          type: integer
+        away_team_id:
+          type: integer
+        home_score:
+          type: integer
+        away_score:
+          type: integer
+        arena_id:
+          type: integer
+        period:
+          type: integer
+        clock:
+          type: string
+        status:
+          type: string
+        national_broadcaster:
+          type:
+            - string
+            - "null"
+        updated_at:
+          type: string
+          format: date-time
+        home_team_abbreviation:
+          type: string
+          description: Team information
+        away_team_abbreviation:
+          type: string
+        home_team_nickname:
+          type: string
+        away_team_nickname:
+          type: string
+        home_team_record:
+          type: string
+          description: Team records
+        away_team_record:
+          type: string
+        description:
+          type:
+            - string
+            - "null"
+          description: Description labels special games — "NBA Cup Group Play", "Play-In Tournament (8 vs 7)". SeriesScoreText carries the series state for playoff games. Both are null for ordinary regular-season games.
+        series_score_text:
+          type:
+            - string
+            - "null"
+    LeagueStanding:
+      type: object
+      required:
+        - team_id
+        - nickname
+        - abbreviation
+        - wins
+        - losses
+        - conference
+        - playoff_rank
+        - conference_record
+        - conference_games_back
+        - division
+        - division_rank
+        - division_record
+        - division_games_back
+        - last_ten
+        - home_record
+        - road_record
+      properties:
+        team_id:
+          type: integer
+          format: int64
+        nickname:
+          type: string
+        abbreviation:
+          type: string
+        wins:
+          type: integer
+        losses:
+          type: integer
+        conference:
+          type: string
+        playoff_rank:
+          type:
+            - integer
+            - "null"
+        conference_record:
+          type:
+            - string
+            - "null"
+        conference_games_back:
+          type:
+            - string
+            - "null"
+        division:
+          type:
+            - string
+            - "null"
+        division_rank:
+          type:
+            - integer
+            - "null"
+        division_record:
+          type:
+            - string
+            - "null"
+        division_games_back:
+          type:
+            - string
+            - "null"
+        last_ten:
+          type:
+            - string
+            - "null"
+        home_record:
+          type:
+            - string
+            - "null"
+        road_record:
+          type:
+            - string
+            - "null"
+    LiveOdds:
+      type: object
+      properties:
+        spread:
+          type: number
+        total:
+          type: number
+        moneyline_away:
+          type: integer
+        moneyline_home:
+          type: integer
+        updated_at:
+          type: string
+          format: date-time
+    NewsArticle:
+      type: object
+      required:
+        - id
+        - title
+        - link
+        - published_at
+        - source
+        - is_featured
+        - is_active
+        - created_at
+      properties:
+        id:
+          type: integer
+          format: int64
+        title:
+          type: string
+        link:
+          type: string
+        description:
+          type: string
+        author:
+          type: string
+        published_at:
+          type: string
+          format: date-time
+        source:
+          type: string
+        image_url:
+          type: string
+        is_featured:
+          type: boolean
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+    NextGame:
+      type: object
+      required:
+        - game_id
+        - game_date
+        - status
+        - is_live
+        - is_home
+        - home_team_id
+        - away_team_id
+        - home_team_abbr
+        - away_team_abbr
+        - home_team_nickname
+        - away_team_nickname
+        - home_score
+        - away_score
+        - period
+        - clock
+        - national_broadcaster
+        - description
+      properties:
+        game_id:
+          type: integer
+          format: int64
+        game_date:
+          type: string
+          format: date-time
+        status:
+          type: string
+        is_live:
+          type: boolean
+        is_home:
+          type: boolean
+          description: IsHome saves every caller re-deriving the fixture by comparing the requested team against the two ids below.
+        home_team_id:
+          type: integer
+          format: int64
+        away_team_id:
+          type: integer
+          format: int64
+        home_team_abbr:
+          type: string
+        away_team_abbr:
+          type: string
+        home_team_nickname:
+          type: string
+        away_team_nickname:
+          type: string
+        home_score:
+          type:
+            - integer
+            - "null"
+          description: Scores, period and clock are null until a game is under way.
+        away_score:
+          type:
+            - integer
+            - "null"
+        period:
+          type:
+            - integer
+            - "null"
+        clock:
+          type:
+            - string
+            - "null"
+        national_broadcaster:
+          type:
+            - string
+            - "null"
+        description:
+          type:
+            - string
+            - "null"
+          description: Description labels special games — "NBA Cup Group Play", "Play-In Tournament (8 vs 7)". Null for an ordinary regular-season game.
+    Player:
+      type: object
+      required:
+        - player_id
+        - first_name
+        - last_name
+        - full_name
+        - position
+        - birth_date
+        - height_cm
+        - weight_kg
+        - country_id
+        - college_id
+        - debut_season_id
+        - final_season_id
+        - active
+        - jersey
+        - draft_year
+        - draft_number
+        - draft_round
+        - insta_handle
+        - countries
+        - colleges
+      properties:
+        player_id:
+          type: integer
+          format: int64
+        first_name:
+          type: string
+        last_name:
+          type: string
+        full_name:
+          type:
+            - string
+            - "null"
+        position:
+          type:
+            - string
+            - "null"
+        birth_date:
+          type:
+            - string
+            - "null"
+        height_cm:
+          type:
+            - number
+            - "null"
+        weight_kg:
+          type:
+            - number
+            - "null"
+        country_id:
+          type:
+            - integer
+            - "null"
+        college_id:
+          type:
+            - integer
+            - "null"
+        debut_season_id:
+          type:
+            - integer
+            - "null"
+        final_season_id:
+          type:
+            - integer
+            - "null"
+        active:
+          type:
+            - string
+            - "null"
+        jersey:
+          type:
+            - integer
+            - "null"
+          format: int64
+        draft_year:
+          type:
+            - integer
+            - "null"
+        draft_number:
+          type:
+            - integer
+            - "null"
+        draft_round:
+          type:
+            - string
+            - "null"
+        insta_handle:
+          type:
+            - string
+            - "null"
+        countries:
+          anyOf:
+            - $ref: '#/components/schemas/Country'
+            - type: "null"
+        colleges:
+          anyOf:
+            - $ref: '#/components/schemas/College'
+            - type: "null"
+    PlayerAward:
+      type: object
+      required:
+        - award_title
+        - season
+        - category
+      properties:
+        award_title:
+          type: string
+        season:
+          type: array
+          items:
+            type: string
+        category:
+          type: string
+          description: regular season, postseason, olympics, etc
+    PlayerCareerHigh:
+      type: object
+      required:
+        - stat_name
+        - career_high
+        - game_date
+        - game_id
+        - home_team_abbr
+        - away_team_abbr
+      properties:
+        stat_name:
+          type: string
+        career_high:
+          type: integer
+        game_date:
+          type: string
+          format: date-time
+        game_id:
+          type: integer
+          format: int64
+        home_team_abbr:
+          type: string
+        away_team_abbr:
+          type: string
+    PlayerCareerTotals:
+      type: object
+      required:
+        - player_id
+        - seasons_played
+        - total_team_seasons
+        - total_gp
+        - total_gs
+        - total_min
+        - total_pts
+        - total_reb
+        - total_ast
+        - total_stl
+        - total_blk
+        - total_tov
+        - total_pf
+        - total_oreb
+        - total_dreb
+        - career_ppg
+        - career_rpg
+        - career_apg
+        - career_spg
+        - career_bpg
+      properties:
+        player_id:
+          type: integer
+          format: int64
+        seasons_played:
+          type: integer
+        total_team_seasons:
+          type: integer
+        total_gp:
+          type: integer
+        total_gs:
+          type:
+            - integer
+            - "null"
+        total_min:
+          type:
+            - integer
+            - "null"
+        total_pts:
+          type:
+            - integer
+            - "null"
+        total_reb:
+          type:
+            - integer
+            - "null"
+        total_ast:
+          type:
+            - integer
+            - "null"
+        total_stl:
+          type:
+            - integer
+            - "null"
+        total_blk:
+          type:
+            - integer
+            - "null"
+        total_tov:
+          type:
+            - integer
+            - "null"
+        total_pf:
+          type:
+            - integer
+            - "null"
+        total_oreb:
+          type:
+            - integer
+            - "null"
+        total_dreb:
+          type:
+            - integer
+            - "null"
+        career_ppg:
+          type:
+            - number
+            - "null"
+        career_rpg:
+          type:
+            - number
+            - "null"
+        career_apg:
+          type:
+            - number
+            - "null"
+        career_spg:
+          type:
+            - number
+            - "null"
+        career_bpg:
+          type:
+            - number
+            - "null"
+    PlayerCurrentInjury:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+        return_date:
+          type: string
+        description:
+          type: string
+    PlayerCurrentTeam:
+      type: object
+      required:
+        - team_id
+        - team_abbreviation
+        - team_nickname
+      properties:
+        team_id:
+          type: integer
+          format: int64
+        team_abbreviation:
+          type: string
+        team_nickname:
+          type: string
+    PlayerDisciplinary:
+      type: object
+      required:
+        - date
+        - notes
+      properties:
+        date:
+          type: string
+        notes:
+          type: string
+    PlayerGameLog:
+      type: object
+      required:
+        - game_id
+        - player_id
+        - team_id
+        - min
+        - fgm
+        - fga
+        - fg_pct
+        - fg3m
+        - fg3a
+        - fg3_pct
+        - ftm
+        - fta
+        - ft_pct
+        - oreb
+        - dreb
+        - reb
+        - ast
+        - stl
+        - blk
+        - tov
+        - pf
+        - pts
+        - plus_minus
+        - wl
+        - starter
+        - true_shooting_percentage
+        - usage_percentage
+        - pie
+        - net_rating
+        - offensive_rating
+        - defensive_rating
+        - pace
+        - 6man_rating
+        - is_starter
+        - start_position
+      properties:
+        game_id:
+          type: integer
+          format: int64
+        player_id:
+          type: integer
+          format: int64
+        team_id:
+          type: integer
+          format: int64
+        min:
+          type:
+            - integer
+            - "null"
+        fgm:
+          type:
+            - integer
+            - "null"
+        fga:
+          type:
+            - integer
+            - "null"
+        fg_pct:
+          type:
+            - number
+            - "null"
+        fg3m:
+          type:
+            - integer
+            - "null"
+        fg3a:
+          type:
+            - integer
+            - "null"
+        fg3_pct:
+          type:
+            - number
+            - "null"
+        ftm:
+          type:
+            - integer
+            - "null"
+        fta:
+          type:
+            - integer
+            - "null"
+        ft_pct:
+          type:
+            - number
+            - "null"
+        oreb:
+          type:
+            - integer
+            - "null"
+        dreb:
+          type:
+            - integer
+            - "null"
+        reb:
+          type:
+            - integer
+            - "null"
+        ast:
+          type:
+            - integer
+            - "null"
+        stl:
+          type:
+            - integer
+            - "null"
+        blk:
+          type:
+            - integer
+            - "null"
+        tov:
+          type:
+            - integer
+            - "null"
+        pf:
+          type:
+            - integer
+            - "null"
+        pts:
+          type:
+            - integer
+            - "null"
+        plus_minus:
+          type:
+            - integer
+            - "null"
+        wl:
+          type:
+            - string
+            - "null"
+        starter:
+          type:
+            - boolean
+            - "null"
+        true_shooting_percentage:
+          type:
+            - number
+            - "null"
+        usage_percentage:
+          type:
+            - number
+            - "null"
+        pie:
+          type:
+            - number
+            - "null"
+        net_rating:
+          type:
+            - number
+            - "null"
+        offensive_rating:
+          type:
+            - number
+            - "null"
+        defensive_rating:
+          type:
+            - number
+            - "null"
+        pace:
+          type:
+            - number
+            - "null"
+        6man_rating:
+          type:
+            - number
+            - "null"
+          description: SixManRating is the computed game rating (2.0-10.0) from player_game_ratings. Null when the game is unrated, or when the endpoint that produced this log does not load ratings.
+        is_starter:
+          type: boolean
+          description: IsStarter comes from game_starters, which is more reliable than the Starter column. StartPosition may be null for a starter.
+        start_position:
+          type:
+            - string
+            - "null"
+    PlayerGameLogWithName:
+      type: object
+      required:
+        - game_id
+        - player_id
+        - team_id
+        - min
+        - fgm
+        - fga
+        - fg_pct
+        - fg3m
+        - fg3a
+        - fg3_pct
+        - ftm
+        - fta
+        - ft_pct
+        - oreb
+        - dreb
+        - reb
+        - ast
+        - stl
+        - blk
+        - tov
+        - pf
+        - pts
+        - plus_minus
+        - wl
+        - starter
+        - true_shooting_percentage
+        - usage_percentage
+        - pie
+        - net_rating
+        - offensive_rating
+        - defensive_rating
+        - pace
+        - 6man_rating
+        - is_starter
+        - start_position
+        - player_name
+      properties:
+        game_id:
+          type: integer
+          format: int64
+        player_id:
+          type: integer
+          format: int64
+        team_id:
+          type: integer
+          format: int64
+        min:
+          type:
+            - integer
+            - "null"
+        fgm:
+          type:
+            - integer
+            - "null"
+        fga:
+          type:
+            - integer
+            - "null"
+        fg_pct:
+          type:
+            - number
+            - "null"
+        fg3m:
+          type:
+            - integer
+            - "null"
+        fg3a:
+          type:
+            - integer
+            - "null"
+        fg3_pct:
+          type:
+            - number
+            - "null"
+        ftm:
+          type:
+            - integer
+            - "null"
+        fta:
+          type:
+            - integer
+            - "null"
+        ft_pct:
+          type:
+            - number
+            - "null"
+        oreb:
+          type:
+            - integer
+            - "null"
+        dreb:
+          type:
+            - integer
+            - "null"
+        reb:
+          type:
+            - integer
+            - "null"
+        ast:
+          type:
+            - integer
+            - "null"
+        stl:
+          type:
+            - integer
+            - "null"
+        blk:
+          type:
+            - integer
+            - "null"
+        tov:
+          type:
+            - integer
+            - "null"
+        pf:
+          type:
+            - integer
+            - "null"
+        pts:
+          type:
+            - integer
+            - "null"
+        plus_minus:
+          type:
+            - integer
+            - "null"
+        wl:
+          type:
+            - string
+            - "null"
+        starter:
+          type:
+            - boolean
+            - "null"
+        true_shooting_percentage:
+          type:
+            - number
+            - "null"
+        usage_percentage:
+          type:
+            - number
+            - "null"
+        pie:
+          type:
+            - number
+            - "null"
+        net_rating:
+          type:
+            - number
+            - "null"
+        offensive_rating:
+          type:
+            - number
+            - "null"
+        defensive_rating:
+          type:
+            - number
+            - "null"
+        pace:
+          type:
+            - number
+            - "null"
+        6man_rating:
+          type:
+            - number
+            - "null"
+          description: SixManRating is the computed game rating (2.0-10.0) from player_game_ratings. Null when the game is unrated, or when the endpoint that produced this log does not load ratings.
+        is_starter:
+          type: boolean
+          description: IsStarter comes from game_starters, which is more reliable than the Starter column. StartPosition may be null for a starter.
+        start_position:
+          type:
+            - string
+            - "null"
+        player_name:
+          type: string
+    PlayerGameShotChart:
+      type: object
+      required:
+        - period
+        - minutes_remaining
+        - seconds_remaining
+        - shot_distance
+        - loc_x
+        - loc_y
+        - shot_made_flag
+      properties:
+        period:
+          type: integer
+        minutes_remaining:
+          type: integer
+        seconds_remaining:
+          type: integer
+        shot_distance:
+          type: number
+        loc_x:
+          type: number
+        loc_y:
+          type: number
+        shot_made_flag:
+          type: integer
+    PlayerInjury:
+      type: object
+      required:
+        - date
+        - notes
+      properties:
+        date:
+          type: string
+          format: date-time
+        notes:
+          type: string
+    PlayerLastFiveGames:
+      type: object
+      required:
+        - game_date
+        - opponent_abbr
+        - is_home_team
+        - min
+        - pts
+        - reb
+        - ast
+        - plus_minus
+      properties:
+        game_date:
+          type: string
+          format: date-time
+        opponent_abbr:
+          type: string
+        is_home_team:
+          type: boolean
+        min:
+          type:
+            - integer
+            - "null"
+        pts:
+          type:
+            - integer
+            - "null"
+        reb:
+          type:
+            - integer
+            - "null"
+        ast:
+          type:
+            - integer
+            - "null"
+        plus_minus:
+          type:
+            - integer
+            - "null"
+    PlayerMovement:
+      type: object
+      required:
+        - date
+        - notes
+        - team_abbreviation
+      properties:
+        date:
+          type: string
+          format: date-time
+        notes:
+          type: string
+        team_abbreviation:
+          type: string
+    PlayerRecentSeason:
+      type: object
+      required:
+        - season_id
+        - games_played
+        - points_per_game
+        - assists_per_game
+        - rebounds_per_game
+      properties:
+        season_id:
+          type: integer
+          format: int64
+        games_played:
+          type: integer
+        points_per_game:
+          type: number
+        assists_per_game:
+          type: number
+        rebounds_per_game:
+          type: number
+    PlayerSearch:
+      type: object
+      required:
+        - player_id
+        - full_name
+      properties:
+        player_id:
+          type: integer
+          format: int64
+        full_name:
+          type: string
+    PlayerSeasonAward:
+      type: object
+      required:
+        - award_title
+        - category
+        - season
+      properties:
+        award_title:
+          type: string
+        category:
+          type: string
+        season:
+          type: string
+        team_number:
+          type: integer
+          description: TeamNumber is 1, 2 or 3 for the tiered awards (All-NBA, All-Defensive, All-Rookie) and omitted otherwise.
+    PlayerSeasonGameLog:
+      type: object
+      required:
+        - player_id
+        - game_id
+        - game_date
+        - season_id
+        - player_team_abbr
+        - player_team_nickname
+        - player_team_score
+        - opposing_team_abbr
+        - opposing_team_nickname
+        - opposing_team_score
+        - min
+        - fgm
+        - fga
+        - fg_pct
+        - fg3m
+        - fg3a
+        - fg3_pct
+        - ftm
+        - fta
+        - ft_pct
+        - oreb
+        - dreb
+        - reb
+        - ast
+        - stl
+        - blk
+        - tov
+        - pf
+        - pts
+        - plus_minus
+        - 6man_rating
+      properties:
+        player_id:
+          type: integer
+          format: int64
+        game_id:
+          type: integer
+          format: int64
+        game_date:
+          type: string
+          format: date-time
+        season_id:
+          type: integer
+        player_team_abbr:
+          type:
+            - string
+            - "null"
+        player_team_nickname:
+          type:
+            - string
+            - "null"
+        player_team_score:
+          type:
+            - integer
+            - "null"
+        opposing_team_abbr:
+          type:
+            - string
+            - "null"
+        opposing_team_nickname:
+          type:
+            - string
+            - "null"
+        opposing_team_score:
+          type:
+            - integer
+            - "null"
+        min:
+          type:
+            - integer
+            - "null"
+        fgm:
+          type:
+            - integer
+            - "null"
+        fga:
+          type:
+            - integer
+            - "null"
+        fg_pct:
+          type:
+            - number
+            - "null"
+        fg3m:
+          type:
+            - integer
+            - "null"
+        fg3a:
+          type:
+            - integer
+            - "null"
+        fg3_pct:
+          type:
+            - number
+            - "null"
+        ftm:
+          type:
+            - integer
+            - "null"
+        fta:
+          type:
+            - integer
+            - "null"
+        ft_pct:
+          type:
+            - number
+            - "null"
+        oreb:
+          type:
+            - integer
+            - "null"
+        dreb:
+          type:
+            - integer
+            - "null"
+        reb:
+          type:
+            - integer
+            - "null"
+        ast:
+          type:
+            - integer
+            - "null"
+        stl:
+          type:
+            - integer
+            - "null"
+        blk:
+          type:
+            - integer
+            - "null"
+        tov:
+          type:
+            - integer
+            - "null"
+        pf:
+          type:
+            - integer
+            - "null"
+        pts:
+          type:
+            - integer
+            - "null"
+        plus_minus:
+          type:
+            - integer
+            - "null"
+        6man_rating:
+          type:
+            - number
+            - "null"
+          description: SixManRating is the computed game rating (2.0-10.0), null if unrated.
+    PlayerSeasonOverview:
+      type: object
+      required:
+        - most_recent_season
+        - game_logs
+        - stats
+        - available_seasons
+      properties:
+        most_recent_season:
+          type: integer
+        game_logs:
+          type:
+            - array
+            - "null"
+          items:
+            $ref: '#/components/schemas/PlayerSeasonGameLog'
+        stats:
+          anyOf:
+            - $ref: '#/components/schemas/PlayerSeasonStats'
+            - type: "null"
+        available_seasons:
+          type: array
+          items:
+            type: integer
+    PlayerSeasonStats:
+      type: object
+      required:
+        - season
+        - team_abbr
+        - gp
+        - gs
+        - min
+        - pts
+        - reb
+        - ast
+        - stl
+        - blk
+        - turnover
+        - fg_pct
+        - fg3_pct
+        - ft_pct
+        - oreb
+        - dreb
+        - pf
+        - avg_6man_rating
+        - 6man_games
+      properties:
+        season:
+          type: integer
+        team_abbr:
+          type: string
+        gp:
+          type: integer
+        gs:
+          type:
+            - integer
+            - "null"
+        min:
+          type: number
+        pts:
+          type: number
+        reb:
+          type: number
+        ast:
+          type: number
+        stl:
+          type: number
+        blk:
+          type: number
+        turnover:
+          type: number
+        fg_pct:
+          type:
+            - number
+            - "null"
+        fg3_pct:
+          type:
+            - number
+            - "null"
+        ft_pct:
+          type:
+            - number
+            - "null"
+        oreb:
+          type: number
+        dreb:
+          type: number
+        pf:
+          type: number
+        avg_6man_rating:
+          type:
+            - number
+            - "null"
+        6man_games:
+          type: integer
+    PlayerStatRanking:
+      type: object
+      required:
+        - player_id
+        - full_name
+        - games_played
+        - value
+      properties:
+        player_id:
+          type: integer
+          format: int64
+        full_name:
+          type: string
+        games_played:
+          type: integer
+        value:
+          type: number
+    PlayerTopPerformance:
+      type: object
+      required:
+        - game_id
+        - game_date
+        - home_team_abbr
+        - away_team_abbr
+        - home_team_score
+        - away_team_score
+        - pts
+        - ast
+        - reb
+        - stl
+        - blk
+        - performance_score
+        - min
+        - fgm
+        - fga
+        - fg_pct
+        - fg3m
+        - fg3a
+        - fg3_pct
+        - ftm
+        - fta
+        - ft_pct
+        - oreb
+        - dreb
+        - tov
+        - pf
+        - wl
+        - starter
+        - 6man_rating
+      properties:
+        game_id:
+          type: integer
+          format: int64
+        game_date:
+          type: string
+          format: date-time
+        home_team_abbr:
+          type: string
+        away_team_abbr:
+          type: string
+        home_team_score:
+          type:
+            - integer
+            - "null"
+        away_team_score:
+          type:
+            - integer
+            - "null"
+        pts:
+          type:
+            - integer
+            - "null"
+        ast:
+          type:
+            - integer
+            - "null"
+        reb:
+          type:
+            - integer
+            - "null"
+        stl:
+          type:
+            - integer
+            - "null"
+        blk:
+          type:
+            - integer
+            - "null"
+        performance_score:
+          type: integer
+        min:
+          type:
+            - integer
+            - "null"
+        fgm:
+          type:
+            - integer
+            - "null"
+        fga:
+          type:
+            - integer
+            - "null"
+        fg_pct:
+          type:
+            - number
+            - "null"
+        fg3m:
+          type:
+            - integer
+            - "null"
+        fg3a:
+          type:
+            - integer
+            - "null"
+        fg3_pct:
+          type:
+            - number
+            - "null"
+        ftm:
+          type:
+            - integer
+            - "null"
+        fta:
+          type:
+            - integer
+            - "null"
+        ft_pct:
+          type:
+            - number
+            - "null"
+        oreb:
+          type:
+            - integer
+            - "null"
+        dreb:
+          type:
+            - integer
+            - "null"
+        tov:
+          type:
+            - integer
+            - "null"
+        pf:
+          type:
+            - integer
+            - "null"
+        wl:
+          type:
+            - string
+            - "null"
+        starter:
+          type:
+            - boolean
+            - "null"
+        6man_rating:
+          type: number
+          description: 'SixManRating is the computed game rating (2.0-10.0) from player_game_ratings, and the order the performances are ranked in. Never null: an unrated game cannot rank, so it is left out of the list.'
+    PlayerTopSeason:
+      type: object
+      required:
+        - player_id
+        - season_id
+        - team_abbreviation
+        - player_age
+        - gp
+        - gs
+        - mpg
+        - fg_pct
+        - fg3_pct
+        - ft_pct
+        - orpg
+        - drpg
+        - rpg
+        - apg
+        - spg
+        - bpg
+        - topg
+        - pfpg
+        - ppg
+        - fantasy_ppg
+      properties:
+        player_id:
+          type: integer
+          format: int64
+        season_id:
+          type: integer
+        team_abbreviation:
+          type: string
+        player_age:
+          type:
+            - number
+            - "null"
+        gp:
+          type: integer
+        gs:
+          type:
+            - integer
+            - "null"
+        mpg:
+          type:
+            - number
+            - "null"
+        fg_pct:
+          type:
+            - number
+            - "null"
+        fg3_pct:
+          type:
+            - number
+            - "null"
+        ft_pct:
+          type:
+            - number
+            - "null"
+        orpg:
+          type:
+            - number
+            - "null"
+        drpg:
+          type:
+            - number
+            - "null"
+        rpg:
+          type:
+            - number
+            - "null"
+        apg:
+          type:
+            - number
+            - "null"
+        spg:
+          type:
+            - number
+            - "null"
+        bpg:
+          type:
+            - number
+            - "null"
+        topg:
+          type:
+            - number
+            - "null"
+        pfpg:
+          type:
+            - number
+            - "null"
+        ppg:
+          type:
+            - number
+            - "null"
+        fantasy_ppg:
+          type:
+            - number
+            - "null"
+    PlayerTrade:
+      type: object
+      required:
+        - trade_id
+        - trade_date
+        - team_nickname
+        - team_abbreviation
+      properties:
+        trade_id:
+          type: integer
+          format: int64
+        trade_date:
+          type: string
+        team_nickname:
+          type: string
+        team_abbreviation:
+          type: string
+    PlayoffGame:
+      type: object
+      required:
+        - game_id
+        - game_date
+        - game_num
+        - game_status
+        - period
+        - clock
+        - home_team_id
+        - home_team_score
+        - home_team_name
+        - away_team_id
+        - away_team_score
+        - away_team_name
+      properties:
+        game_id:
+          type: integer
+          format: int64
+        game_date:
+          type: string
+          format: date-time
+        game_num:
+          type: integer
+        game_status:
+          type: string
+        period:
+          type:
+            - integer
+            - "null"
+        clock:
+          type:
+            - string
+            - "null"
+        home_team_id:
+          type: integer
+          format: int64
+        home_team_score:
+          type: integer
+        home_team_name:
+          type: string
+        away_team_id:
+          type: integer
+          format: int64
+        away_team_score:
+          type: integer
+        away_team_name:
+          type: string
+    PlayoffSeries:
+      type: object
+      required:
+        - seriesId
+        - seriesDesc
+        - highSeedNbr
+        - highSeedAbbr
+        - highSeedName
+        - highSeedConf
+        - highSeedSeriesWins
+        - lowSeedNbr
+        - lowSeedAbbr
+        - lowSeedName
+        - lowSeedConf
+        - lowSeedSeriesWins
+        - game_one_date
+        - games
+      properties:
+        seriesId:
+          type: integer
+          format: int64
+        seriesDesc:
+          type: string
+        highSeedNbr:
+          type: integer
+        highSeedAbbr:
+          type: string
+        highSeedName:
+          type: string
+        highSeedConf:
+          type: string
+        highSeedSeriesWins:
+          type: integer
+        lowSeedNbr:
+          type: integer
+        lowSeedAbbr:
+          type: string
+        lowSeedName:
+          type: string
+        lowSeedConf:
+          type: string
+        lowSeedSeriesWins:
+          type: integer
+        game_one_date:
+          type: string
+          format: date-time
+        games:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlayoffGame'
+    PregameOdds:
+      type: object
+      required:
+        - spread
+        - total
+        - moneyline_away
+        - moneyline_home
+      properties:
+        spread:
+          type: number
+        total:
+          type: number
+        moneyline_away:
+          type: integer
+        moneyline_home:
+          type: integer
+    RawPlayerAward:
+      type: object
+      required:
+        - award_title
+        - season
+        - award_team_number
+      properties:
+        award_title:
+          type: string
+        season:
+          type: string
+        award_team_number:
+          type: integer
+    RetiredJersey:
+      type: object
+      required:
+        - player_id
+        - player_name
+        - year
+        - number
+      properties:
+        player_id:
+          type:
+            - integer
+            - "null"
+          format: int64
+        player_name:
+          type: string
+        year:
+          type: integer
+        number:
+          type: string
+    Scorebox:
+      type: object
+      required:
+        - game_id
+        - home_team_id
+        - away_team_id
+      properties:
+        game_id:
+          type: integer
+          format: int64
+        home_team_id:
+          type: integer
+          format: int64
+        away_team_id:
+          type: integer
+          format: int64
+        h_q1:
+          type: integer
+          description: Home team quarters
+        h_q2:
+          type: integer
+        h_q3:
+          type: integer
+        h_q4:
+          type: integer
+        h_ot1:
+          type: integer
+        h_ot2:
+          type: integer
+        h_ot3:
+          type: integer
+        h_ot4:
+          type: integer
+        h_total:
+          type: integer
+        a_q1:
+          type: integer
+          description: Away team quarters
+        a_q2:
+          type: integer
+        a_q3:
+          type: integer
+        a_q4:
+          type: integer
+        a_ot1:
+          type: integer
+        a_ot2:
+          type: integer
+        a_ot3:
+          type: integer
+        a_ot4:
+          type: integer
+        a_total:
+          type: integer
+    Standing:
+      type: object
+      required:
+        - id
+        - team_id
+        - season_id
+        - conference
+        - playoff_rank
+        - conference_record
+        - division
+        - division_record
+        - division_rank
+        - wins
+        - losses
+        - home_record
+        - road_record
+        - conference_games_back
+        - division_games_back
+        - created_at
+        - updated_at
+        - last_ten
+        - abbreviation
+        - nickname
+      properties:
+        id:
+          type: integer
+        team_id:
+          type: integer
+        season_id:
+          type: integer
+        conference:
+          type: string
+        playoff_rank:
+          type: integer
+        conference_record:
+          type: string
+        division:
+          type: string
+        division_record:
+          type: string
+        division_rank:
+          type: integer
+        wins:
+          type: integer
+        losses:
+          type: integer
+        home_record:
+          type: string
+        road_record:
+          type: string
+        conference_games_back:
+          type: string
+        division_games_back:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        last_ten:
+          type: string
+        abbreviation:
+          type: string
+          description: Team information
+        nickname:
+          type: string
+    StatLeader:
+      type: object
+      required:
+        - player_id
+        - full_name
+        - description
+        - value
+        - rank
+      properties:
+        player_id:
+          type: integer
+          format: int64
+        full_name:
+          type: string
+        team_abbr:
+          type: string
+        description:
+          type: string
+        value:
+          type: string
+        rank:
+          type: integer
+    Team:
+      type: object
+      required:
+        - team_id
+        - abbreviation
+        - city
+        - conference
+        - division
+        - full_name
+        - nickname
+        - first_year
+        - arenas
+      properties:
+        team_id:
+          type: integer
+          format: int64
+        abbreviation:
+          type: string
+        city:
+          type: string
+        conference:
+          type: string
+        division:
+          type: string
+        full_name:
+          type: string
+        nickname:
+          type: string
+        first_year:
+          type: integer
+        arenas:
+          anyOf:
+            - $ref: '#/components/schemas/Arena'
+            - type: "null"
+    TeamAdvancedStats:
+      type: object
+      required:
+        - team_id
+      properties:
+        team_id:
+          type: integer
+          format: int64
+        offensive_rating:
+          type: number
+        defensive_rating:
+          type: number
+        net_rating:
+          type: number
+        assist_percentage:
+          type: number
+        assist_to_turnover:
+          type: number
+        offensive_rebound_percentage:
+          type: number
+        defensive_rebound_percentage:
+          type: number
+        rebound_percentage:
+          type: number
+        turnover_ratio:
+          type: number
+        effective_field_goal_percentage:
+          type: number
+        true_shooting_percentage:
+          type: number
+        pace:
+          type: number
+        possessions:
+          type: number
+        pie:
+          type: number
+    TeamAward:
+      type: object
+      required:
+        - id
+        - team_id
+        - team_abbreviation
+        - year_awarded
+        - award_type
+      properties:
+        id:
+          type: integer
+          format: int64
+        team_id:
+          type: string
+        team_abbreviation:
+          type: string
+        year_awarded:
+          type: integer
+        award_type:
+          type: string
+    TeamBoxStats:
+      type: object
+      required:
+        - team_id
+        - points
+        - fgm
+        - fga
+        - fg3m
+        - fg3a
+        - ftm
+        - fta
+        - oreb
+        - dreb
+        - reb
+        - ast
+        - stl
+        - blk
+        - tov
+        - pf
+        - players_recorded
+      properties:
+        team_id:
+          type: integer
+          format: int64
+        points:
+          type: integer
+        fgm:
+          type: integer
+        fga:
+          type: integer
+        fg3m:
+          type: integer
+        fg3a:
+          type: integer
+        ftm:
+          type: integer
+        fta:
+          type: integer
+        oreb:
+          type: integer
+        dreb:
+          type: integer
+        reb:
+          type: integer
+        ast:
+          type: integer
+        stl:
+          type: integer
+        blk:
+          type: integer
+        tov:
+          type: integer
+        pf:
+          type: integer
+        players_recorded:
+          type: integer
+    TeamCoach:
+      type: object
+      required:
+        - coach_name
+        - is_interim
+        - coach_type
+      properties:
+        coach_name:
+          type: string
+        is_interim:
+          type: boolean
+        coach_type:
+          type: string
+    TeamDraftPick:
+      type: object
+      required:
+        - player_id
+        - player_name
+        - round_number
+        - overall_pick
+        - season
+      properties:
+        player_id:
+          type:
+            - integer
+            - "null"
+          format: int64
+        player_name:
+          type: string
+        round_number:
+          type: integer
+        overall_pick:
+          type: integer
+        season:
+          type: string
+    TeamGame:
+      type: object
+      required:
+        - game_date
+        - game_id
+        - home_team_id
+        - away_team_id
+        - home_score
+        - away_score
+        - home_team_abbr
+        - away_team_abbr
+        - home_team_nickname
+        - away_team_nickname
+      properties:
+        game_date:
+          type: string
+          format: date-time
+        game_id:
+          type: integer
+          format: int64
+        home_team_id:
+          type: integer
+          format: int64
+        away_team_id:
+          type: integer
+          format: int64
+        home_score:
+          type:
+            - integer
+            - "null"
+        away_score:
+          type:
+            - integer
+            - "null"
+        home_team_abbr:
+          type: string
+        away_team_abbr:
+          type: string
+        home_team_nickname:
+          type: string
+        away_team_nickname:
+          type: string
+    TeamRosterPlayer:
+      type: object
+      required:
+        - season_id
+        - player_id
+        - full_name
+        - birth_date
+        - position
+      properties:
+        season_id:
+          type: integer
+        player_id:
+          type: integer
+          format: int64
+        full_name:
+          type: string
+        birth_date:
+          type: string
+        position:
+          type: string
+        jersey:
+          type: integer
+        country_name:
+          type: string
+        country_iso2:
+          type: string
+    TeamSeasonConferenceRank:
+      type: object
+      required:
+        - season_id
+        - conf_rank
+      properties:
+        season_id:
+          type: integer
+        conf_rank:
+          type: integer
+    TeamSeasonGame:
+      type: object
+      required:
+        - game_id
+        - game_date
+        - home_team_id
+        - away_team_id
+        - home_score
+        - away_score
+        - period
+        - home_team_name
+        - away_team_name
+        - home_team_abbr
+        - away_team_abbr
+        - status
+        - clock
+        - season_id
+        - description
+      properties:
+        game_id:
+          type: integer
+          format: int64
+        game_date:
+          type: string
+          format: date-time
+        home_team_id:
+          type: integer
+          format: int64
+        away_team_id:
+          type: integer
+          format: int64
+        home_score:
+          type:
+            - integer
+            - "null"
+        away_score:
+          type:
+            - integer
+            - "null"
+        period:
+          type:
+            - string
+            - "null"
+        home_team_name:
+          type: string
+        away_team_name:
+          type: string
+        home_team_abbr:
+          type: string
+        away_team_abbr:
+          type: string
+        status:
+          type: string
+        clock:
+          type:
+            - string
+            - "null"
+        season_id:
+          type: integer
+        description:
+          type:
+            - string
+            - "null"
+          description: Description labels special games — "NBA Cup Group Play", "Play-In Tournament (8 vs 7)". Null for ordinary regular-season games, which is most of them.
+    TeamStandings:
+      type: object
+      required:
+        - team_id
+        - abbreviation
+        - nickname
+        - conference
+        - wins
+        - losses
+        - playoff_rank
+        - conference_games_back
+        - last_ten
+      properties:
+        team_id:
+          type: integer
+          format: int64
+        abbreviation:
+          type: string
+        nickname:
+          type: string
+        conference:
+          type: string
+        wins:
+          type: integer
+        losses:
+          type: integer
+        playoff_rank:
+          type: integer
+        conference_games_back:
+          type: number
+        last_ten:
+          type: string
+    TeamStandingsInfo:
+      type: object
+      required:
+        - conference
+        - playoff_rank
+        - wins
+        - losses
+        - last_ten
+        - conference_games_back
+      properties:
+        conference:
+          type: string
+        playoff_rank:
+          type: integer
+        wins:
+          type: integer
+        losses:
+          type: integer
+        last_ten:
+          type: string
+        conference_games_back:
+          type: string
+    TeamStatLeader:
+      type: object
+      required:
+        - team_id
+        - team_name
+        - team_abbr
+        - description
+        - value
+        - rank
+      properties:
+        team_id:
+          type: integer
+          format: int64
+        team_name:
+          type: string
+        team_abbr:
+          type: string
+        description:
+          type: string
+        value:
+          type: string
+        rank:
+          type: integer
+    TeamStatRanking:
+      type: object
+      required:
+        - team_id
+        - team_name
+        - team_abbr
+        - games_played
+        - value
+      properties:
+        team_id:
+          type: integer
+          format: int64
+        team_name:
+          type: string
+        team_abbr:
+          type: string
+        games_played:
+          type: integer
+        value:
+          type: number
+    TeamTopPlayer:
+      type: object
+      required:
+        - player_id
+        - full_name
+        - games_played
+        - avg_6man_rating
+        - ppg
+        - apg
+        - rpg
+      properties:
+        player_id:
+          type: integer
+          format: int64
+        full_name:
+          type: string
+        games_played:
+          type: integer
+          description: GamesPlayed is the sample behind the averages. No minimum is applied, so clients can use it to flag small samples.
+        avg_6man_rating:
+          type: number
+        ppg:
+          type: number
+        apg:
+          type: number
+        rpg:
+          type: number
+    redditPost:
+      type: object
+      required:
+        - id
+        - title
+        - author
+        - permalink
+        - created_utc
+        - num_comments
+        - ups
+        - selftext
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        author:
+          type: string
+        permalink:
+          type: string
+        url_overridden_by_dest:
+          type: string
+        thumbnail:
+          type: string
+        created_utc:
+          type: number
+        num_comments:
+          type: integer
+        ups:
+          type: integer
+        selftext:
+          type: string
+        image_url:
+          type: string
+          description: Chosen highest-resolution image if available

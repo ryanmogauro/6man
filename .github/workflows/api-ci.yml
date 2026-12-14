@@ -1,0 +1,38 @@
+name: API CI
+
+# Called by ci.yml on pull requests and by deploy-api.yml before a deploy.
+# Nothing here touches AWS or the database.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: api/go.mod
+          cache-dependency-path: api/go.sum
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: go vet (integration build tag)
+        # The integration tests are not run, since they need a live database, but
+        # vetting them still catches a change that stops them compiling.
+        run: go vet -tags=integration ./...
+
+      - name: Unit tests
+        run: go test ./...
+
+      - name: Image builds
+        run: docker build -t bird-api:ci .

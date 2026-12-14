@@ -1,0 +1,20 @@
+# Keep the build context small, and keep local state out of the image.
+#
+# .env matters most: the server calls godotenv.Load() at startup, so an .env
+# copied into the image would silently take precedence over the task
+# definition's environment and secrets.
+.env*
+
+.git
+.github
+.claude
+.DS_Store
+**/.DS_Store
+
+# Locally built binaries. Nothing from the host should reach the image.
+server
+/out
+
+infra
+*.md
+bird-api.insomnia.json
