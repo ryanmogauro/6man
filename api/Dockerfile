@@ -11,7 +11,7 @@
 # request need not be the image the deploy builds from the same commit. Go
 # dependencies are already pinned by go.sum; this closes the same gap for the
 # base layers. Bump these deliberately.
-FROM golang:1.25-bookworm@sha256:3b4a11519ad929d1e1d261a12cff056f0c85b735253d7d861346b9c6f8b36437 AS build
+FROM golang:1.27-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build
 
 WORKDIR /src
 
