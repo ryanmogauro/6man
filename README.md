@@ -1,6 +1,6 @@
 # 6man
 
-An NBA companion app for iPhone and iPad, and the API behind it. Live scores over
+An NBA companion app for iPhone and iPad, along with the API supporting it. Live scores over
 WebSockets, box scores and shot charts, player and franchise histories,
 standings, the playoff bracket and league leaders, with era-accurate team
 branding back to the 1976 ABA merger.
@@ -30,7 +30,7 @@ open "6man/ios/Bird App.xcodeproj"
 Requires Xcode 26 or newer. Press Run on an iOS simulator.
 
 **The API** cannot yet be run from a fresh clone alone: it needs a populated
-Supabase database and ID mapping files in S3, neither of which ships here. Its
+Supabase database, a BallDontLie API key and ID mapping files in S3, none of which is included here. Its
 unit tests need neither:
 
 ```bash
