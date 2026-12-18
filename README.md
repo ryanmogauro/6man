@@ -1,5 +1,12 @@
 # 6man
 
+<img width="512" height="512" alt="AppIcon-iOS-Dark-1024x1024@1x" src="https://github.com/user-attachments/assets/bbe52ccf-f991-41c9-9e94-ad667f5a83fe" />
+
+
+https://github.com/user-attachments/assets/572854af-c0a2-463c-99e9-e44828ec4536
+
+
+
 An NBA companion app for iPhone and iPad, along with the API supporting it. Live scores over
 WebSockets, box scores and shot charts, player and franchise histories,
 standings, the playoff bracket and league leaders, with era-accurate team
